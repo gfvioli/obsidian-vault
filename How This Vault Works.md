@@ -56,7 +56,7 @@ The vault is the GitHub repo `gfvioli/obsidian-vault`, with one branch (`main`) 
 ~/obsidian_vault/skills/second-brain-notes/scripts/sync.sh            # auto message: "vault sync: <host> <date>"
 ~/obsidian_vault/skills/second-brain-notes/scripts/sync.sh "add k8s notes"
 ```
-It commits everything, pulls with rebase, and pushes. On a conflict it aborts and pushes nothing; your commit is kept and you fix it with `git pull --rebase`. Agents (pi) run it automatically before and after working on the vault. Tip: `alias vsync=~/obsidian_vault/skills/second-brain-notes/scripts/sync.sh`.
+It scans for secrets (gitleaks), commits everything, pulls with rebase, scans again, and pushes. If a secret is found or there's a conflict it stops and pushes nothing. `vsync --status` previews what would be committed (with the scan); `vsync --pull` only pulls. Agents (pi) pull before working, then review the changes for private information and **ask me before committing**. Tip: `alias vsync=~/obsidian_vault/skills/second-brain-notes/scripts/sync.sh`.
 
 ## Agent skill
 `skills/second-brain-notes/` is an [Agent Skill](https://agentskills.io/specification) with the agent-facing version of these rules, plus scripts:

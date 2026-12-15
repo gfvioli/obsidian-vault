@@ -27,14 +27,17 @@ My personal knowledge base: a [Zettelkasten](https://zettelkasten.de/introductio
 
 ## Daily workflow
 ```bash
-vsync                      # start of a session: commit + pull --rebase + push
+vsync                      # start of a session: secret scan + commit + pull --rebase + push
 # capture in 00-inbox → rewrite into 01-zettelkasten in my own words → link to a MOC
 vsync "notes on X"         # end of a session
 ```
+`vsync --status` shows what would be committed (with a secret scan) without committing; `vsync --pull` only pulls. Every commit and push is scanned with [gitleaks](https://github.com/gitleaks/gitleaks), and the sync refuses to publish anything that looks like a credential.
+
 Note maturity lives in the `status` property: `seedling` (raw or AI-drafted) → `budding` → `evergreen` (my own words, well linked). `Review Queue.base` lists what still needs rewriting.
 
 ## Setting up a new device
 ```bash
+mise use -g gitleaks                     # required by vsync's secret scan (or brew/apt install gitleaks)
 git clone https://github.com/gfvioli/obsidian-vault.git ~/obsidian_vault
 echo 'export OBSIDIAN_VAULT_PATH=~/obsidian_vault' >> ~/.profile
 echo 'alias vsync="$HOME/obsidian_vault/skills/second-brain-notes/scripts/sync.sh"' >> ~/.zshrc
@@ -43,10 +46,15 @@ ln -s ~/obsidian_vault/skills/second-brain-notes ~/.pi/agent/skills/second-brain
 Open the folder as a vault in Obsidian. Obsidian Sync is intentionally disabled: git is the only sync mechanism (single `main` branch).
 
 ## For agents
-The [`second-brain-notes`](skills/second-brain-notes/SKILL.md) skill ([Agent Skills](https://agentskills.io/specification) format) holds the rules: sync first and last, one concept per note, every note linked and cited, verify facts instead of recalling them. It ships helper scripts:
+The [`second-brain-notes`](skills/second-brain-notes/SKILL.md) skill ([Agent Skills](https://agentskills.io/specification) format) holds the rules: pull before working, **privacy review + my approval before every commit**, one concept per note, every note linked and cited, verify facts instead of recalling them. It ships helper scripts:
 - `sync.sh`: commit + pull + push
 - `check_vault.py`: link, orphan, frontmatter and footnote checks
 - `check_urls.sh`: dead links
 - `normalize_frontmatter.sh`: obsidian.nvim formatting
 
 Agents can also use the vault read-only as a knowledge base: search it, answer with `[[note]]` citations, and point out gaps.
+
+## License
+- Notes and content: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): share and adapt with attribution, non-commercially, under the same license. See [LICENSE](LICENSE).
+- The agent skill (`skills/second-brain-notes/`, instructions + scripts): [MIT](skills/second-brain-notes/LICENSE).
+- Third-party facts and short quotes are cited to their sources in each note's References section.
