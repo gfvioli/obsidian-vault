@@ -1,0 +1,70 @@
+---
+id: "How This Vault Works"
+aliases:
+  - "Vault Guide"
+  - Workflow
+tags:
+  - meta
+type: meta
+status: evergreen
+area: ""
+project: ""
+created: 2026-12-15
+---
+# How This Vault Works
+
+**Up:** [[Home]]
+
+## Folders
+| Folder | Purpose |
+|---|---|
+| `00-inbox/` | Fast capture. No structure, no guilt. Everything new lands here. |
+| `01-zettelkasten/` | Atomic, permanent notes: **one concept per note**, written in my own words. |
+| `02-maps/` | Maps of Content (MOCs): hub notes that link related notes together. |
+| `03-sources/` | One note per course / video / book / article. Raw notes + links to extracted zettels. |
+| `04-daily/` | Daily notes (log, what I learned). |
+| `05-projects/` | Active projects (repos, goals, log, TODOs). Link them to the zettels they use. |
+| `templates/` | Zettel, MOC, Source, Daily templates. |
+| `attachments/` | Images, diagrams, PDFs. |
+
+## The loop (capture → process → connect)
+1. **Capture**: watching a video or debugging something? Dump it in `00-inbox/` (or in the daily note).
+2. **Process** (weekly, ~20 min): for each inbox note either
+   - delete it (it wasn't worth it), or
+   - rewrite it as an atomic note in `01-zettelkasten/` using the **Zettel** template.
+3. **Connect**: every zettel must have
+   - an **Up:** link to at least one MOC,
+   - at least 2 links under **Related**,
+   - tags for the domain (`k8s`, `networking`, `security`, …),
+   - a **References** section: official docs/specs/papers, with `[^n]` footnotes on specific or time-sensitive claims (renames, versions, prices).
+4. **Grow**: change `status` from `seedling` → `budding` → `evergreen` as the note matures.
+
+## Rules of thumb
+- **Link, don't nest.** Folders are for workflow state, links are for meaning.
+- **Title = the concept** (`ArgoCD`, `DNS`, `Kubernetes Service`). This makes `[[links]]` natural.
+- If a note gets long and covers 2+ ideas, **split it**.
+- If you link to a note that doesn't exist yet, that's fine. It's a TODO for your future self.
+- Seed notes in this vault were bootstrapped by an AI and are marked `seedling`. **Rewrite them in your own words** as you review them; that's where the learning happens.
+
+## Tags
+`#k8s` `#containers` `#gitops` `#ci-cd` `#iac` `#networking` `#security` `#observability` `#data` `#ai` `#cloud` `#tools/terminal` `#moc` `#source` `#project`
+
+## Agent skill
+`skills/second-brain-notes/` is an [Agent Skill](https://agentskills.io/specification) with the agent-facing version of these rules, plus scripts:
+- `scripts/check_vault.py`: broken links, orphans, YAML, footnotes, missing References/Up
+- `scripts/check_urls.sh`: dead or redirected external links
+- `scripts/normalize_frontmatter.sh`: apply obsidian.nvim frontmatter formatting safely
+
+It's symlinked into pi (`~/.pi/agent/skills/second-brain-notes`), so pi loads it automatically (or force it with `/skill:second-brain-notes`). Edit it here; the symlink picks up changes (`/reload` in a running session).
+
+## Neovim (obsidian.nvim)
+- `<leader>zn` new note → `00-inbox/` (Zettel template, filename = title)
+- `<leader>zo` open · `<leader>zs` search · `<leader>zd` daily note · `<leader>zb` backlinks · `<leader>zt` insert template
+- `<CR>` on a link follows it, on a checkbox toggles it
+- Full list in [[Neovim]]
+
+## References
+- [Zettelkasten.de: Introduction](https://zettelkasten.de/introduction/)
+- [Linking Your Thinking: Maps of Content](https://www.linkingyourthinking.com/)
+- [Obsidian: Bases](https://obsidian.md/help/bases)
+- [obsidian-nvim/obsidian.nvim](https://github.com/obsidian-nvim/obsidian.nvim)

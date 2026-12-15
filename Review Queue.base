@@ -1,0 +1,21 @@
+filters:
+  and:
+    - file.inFolder("01-zettelkasten")
+views:
+  - type: table
+    name: Seedlings to rewrite
+    filters:
+      and:
+        - 'status == "seedling"'
+    order:
+      - file.name
+      - tags
+      - status
+      - file.mtime
+  - type: table
+    name: All zettels
+    order:
+      - file.name
+      - tags
+      - status
+      - file.backlinks
