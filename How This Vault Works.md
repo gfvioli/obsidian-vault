@@ -43,7 +43,8 @@ created: 2026-12-15
 - **Link, don't nest.** Folders are for workflow state, links are for meaning.
 - **Title = the concept** (`ArgoCD`, `DNS`, `Kubernetes Service`). This makes `[[links]]` natural.
 - If a note gets long and covers 2+ ideas, **split it**.
-- If you link to a note that doesn't exist yet, that's fine. It's a TODO for your future self.
+- If you link to a note that doesn't exist yet, that's fine. It's a TODO for your future self (`check_vault.py` lists them under "Unwritten notes"; in Obsidian they show as ghost nodes in the graph).
+- **Ask your notes**: agents with the skill can answer questions from this vault and cite the notes they used.
 - Seed notes in this vault were bootstrapped by an AI and are marked `seedling`. **Rewrite them in your own words** as you review them; that's where the learning happens.
 
 ## Tags

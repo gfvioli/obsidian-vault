@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
-"""Vault health check: broken wiki links, orphans, YAML, footnotes, References/Up sections.
+"""Vault health check: link typos, orphans, YAML, footnotes, References/Up sections.
 
-Usage: python3 check_vault.py [--vault PATH]
+Links to notes that don't exist yet are allowed: they are the user's TODO list
+("unwritten notes") and are reported, not failed. A link that looks like a typo of
+an existing note (case or near-spelling match) IS a failure.
+
+Usage: python3 check_vault.py [--vault PATH] [--strict]
+  --strict   also fail on unwritten-note links
 Exit code 1 if any problem is found.
 """
 import argparse
+import difflib
 import os
 import re
 import sys
@@ -19,6 +25,8 @@ SKIP_DIRS = {".obsidian", ".git", "templates", "skills", ".trash"}
 # Folders whose notes must have an **Up:** link and a ## References section
 STRICT_DIRS = {"01-zettelkasten", "02-maps", "03-sources", "05-projects"}
 PLACEHOLDER_LINKS = {"link", "links", ""}
+# Root files that are intentionally special: no frontmatter, no incoming links needed
+EXEMPT = {"README.md"}
 
 WIKILINK = re.compile(r"\[\[([^\]]+)\]\]")
 INLINE_CODE = re.compile(r"`[^`\n]*`")
@@ -50,6 +58,7 @@ def strip_code(text: str) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--vault", type=Path, default=default_vault())
+    ap.add_argument("--strict", action="store_true", help="fail on links to unwritten notes too")
     args = ap.parse_args()
     vault = args.vault.expanduser().resolve()
 
@@ -59,10 +68,15 @@ def main() -> int:
     names |= {p.name for p in vault.iterdir() if p.is_file() and p.suffix in {".base", ".canvas"}}
 
     problems = []
+    unwritten = {}  # target -> [notes linking to it]
     incoming = {n: 0 for n in names}
+    lower = {n.lower(): n for n in names}
 
     for p, rel in all_notes:
         text = p.read_text(encoding="utf-8")
+
+        if str(rel) in EXEMPT:
+            continue
 
         # YAML frontmatter
         if text.startswith("---"):
@@ -81,7 +95,14 @@ def main() -> int:
             if name in PLACEHOLDER_LINKS:
                 continue
             if name not in names:
-                problems.append(f"BROKEN    {rel}: [[{target}]]")
+                case = lower.get(name.lower())
+                close = None if case else next(iter(difflib.get_close_matches(name, names, n=1, cutoff=0.88)), None)
+                if case:
+                    problems.append(f"CASE      {rel}: [[{target}]] should be [[{case}]] (Obsidian resolves it, other tools may not)")
+                elif close:
+                    problems.append(f"TYPO?     {rel}: [[{target}]] (did you mean [[{close}]]?)")
+                else:
+                    unwritten.setdefault(name, []).append(p.stem)
             elif name != p.stem:
                 incoming[name] = incoming.get(name, 0) + 1
 
@@ -99,8 +120,17 @@ def main() -> int:
             if "**Up:**" not in text:
                 problems.append(f"UP        {rel}: missing '**Up:**' link")
 
+    if unwritten:
+        print(f"Unwritten notes ({len(unwritten)}), the TODO list of links to notes that don't exist yet:")
+        for name, srcs in sorted(unwritten.items()):
+            print(f"  [[{name}]]  <- {', '.join(sorted(set(srcs)))}")
+        print()
+        if args.strict:
+            problems += [f"UNWRITTEN [[{n}]]" for n in sorted(unwritten)]
+
+    exempt_stems = {Path(e).stem for e in EXEMPT}
     for name, count in sorted(incoming.items()):
-        if count == 0 and name != "Home":
+        if count == 0 and name != "Home" and name not in exempt_stems:
             problems.append(f"ORPHAN    {name}: no incoming links")
 
     for line in problems:

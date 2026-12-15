@@ -12,6 +12,7 @@
 | `templates/` | Zettel, MOC, Source, Daily | n/a |
 | `skills/` | agent skills (this one); not notes | n/a |
 | root | `Home.md`, `How This Vault Works.md`, `Review Queue.base` | `moc`/`meta` |
+| root | `README.md`: GitHub landing page (no frontmatter, Markdown links only, exempt from orphan checks) | n/a |
 
 ## Filenames
 - The filename is the concept title, in human-readable Title Case: `Kubernetes Service.md`, `AWS vs Azure vs GCP.md`. Tool names keep their real casing: `kubectl.md`, `k9s.md`, `pi.md`.
@@ -80,6 +81,7 @@ Optional sections when they fit: `## My setup`, `## My contributions`, `## Statu
 - Analogies to the user's existing knowledge are encouraged and should be *linked* (e.g. the Agent Loop note links [[Reconciliation Loop]]).
 - Use aliases for readable text: `[[AGENTS.md Format|AGENTS.md]]`, `[[TCP vs UDP|UDP]]`.
 - After adding a note, add it to its MOC(s) and to the `## Related` section of 1–3 neighbors.
+- Linking to a note that doesn't exist yet is fine when the concept deserves its own note (it's a visible TODO). Name it exactly as the future filename. Agents should use this sparingly and mention new unwritten links in their report.
 
 ## Writing style
 - Concise, scannable, written for future-Gian: tables, short bullets, real commands.
