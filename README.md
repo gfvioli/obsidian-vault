@@ -1,7 +1,5 @@
 # 🧠 Obsidian Vault: Gian's Second Brain
 
-[![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC_BY--SA_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/) [![Skill: MIT](https://img.shields.io/badge/Skill-MIT-yellow.svg)](skills/second-brain-notes/LICENSE)
-
 My personal knowledge base: a [Zettelkasten](https://zettelkasten.de/introduction/) of atomic notes connected through Maps of Content, covering DevOps, Kubernetes, networking, security, data engineering, agentic AI and cloud platforms. Written and read in [Obsidian](https://obsidian.md/) and Neovim ([obsidian.nvim](https://github.com/obsidian-nvim/obsidian.nvim)), synced with git.
 
 ## What it does for me
@@ -57,6 +55,6 @@ The [`second-brain-notes`](skills/second-brain-notes/SKILL.md) skill ([Agent Ski
 Agents can also use the vault read-only as a knowledge base: search it, answer with `[[note]]` citations, and point out gaps.
 
 ## License
-- Notes and content: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Share and adapt freely, with attribution, under the same license. See [LICENSE](LICENSE).
+- Notes and content: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): share and adapt with attribution, non-commercially, under the same license. See [LICENSE](LICENSE).
 - The agent skill (`skills/second-brain-notes/`, instructions + scripts): [MIT](skills/second-brain-notes/LICENSE).
-- Third-party facts and short quotes remain their owners' and are cited in each note's References section.
+- Third-party facts and short quotes are cited to their sources in each note's References section.
