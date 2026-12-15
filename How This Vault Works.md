@@ -49,11 +49,20 @@ created: 2026-12-15
 ## Tags
 `#k8s` `#containers` `#gitops` `#ci-cd` `#iac` `#networking` `#security` `#observability` `#data` `#ai` `#cloud` `#tools/terminal` `#moc` `#source` `#project`
 
+## Syncing between devices (git, main only)
+The vault is the GitHub repo `gfvioli/obsidian-vault`, with one branch (`main`) on every device. Run the sync script when you **start** and **finish** a session:
+```bash
+~/obsidian_vault/skills/second-brain-notes/scripts/sync.sh            # auto message: "vault sync: <host> <date>"
+~/obsidian_vault/skills/second-brain-notes/scripts/sync.sh "add k8s notes"
+```
+It commits everything, pulls with rebase, and pushes. On a conflict it aborts and pushes nothing; your commit is kept and you fix it with `git pull --rebase`. Agents (pi) run it automatically before and after working on the vault. Tip: `alias vsync=~/obsidian_vault/skills/second-brain-notes/scripts/sync.sh`.
+
 ## Agent skill
 `skills/second-brain-notes/` is an [Agent Skill](https://agentskills.io/specification) with the agent-facing version of these rules, plus scripts:
 - `scripts/check_vault.py`: broken links, orphans, YAML, footnotes, missing References/Up
 - `scripts/check_urls.sh`: dead or redirected external links
 - `scripts/normalize_frontmatter.sh`: apply obsidian.nvim frontmatter formatting safely
+- `scripts/sync.sh`: commit + pull + push (see above)
 
 It's symlinked into pi (`~/.pi/agent/skills/second-brain-notes`), so pi loads it automatically (or force it with `/skill:second-brain-notes`). Edit it here; the symlink picks up changes (`/reload` in a running session).
 
