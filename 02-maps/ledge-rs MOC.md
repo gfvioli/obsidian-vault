@@ -1,0 +1,85 @@
+---
+id: "ledge-rs MOC"
+aliases:
+  - "ledge MOC"
+  - "Data versioning MOC"
+tags:
+  - moc
+  - data
+  - version-control
+type: moc
+status: seedling
+area: data
+project: ledge-rs
+created: 2026-12-22
+---
+# ledge-rs MOC
+
+**Up:** [[Home]] · [[Data Engineering MOC]]
+
+Everything needed to understand [[ledge-rs]] (Git-style version control for data lakes, in Rust) **from zero**. The concepts come from four different worlds: version control, data engineering, distributed systems / CS, and security. ledge-rs is where they meet.
+
+- **New to all of it?** Read the guide: **[[ledge-rs From the Ground Up]]**. It tells the story in order and links here for depth.
+- **Looking something up?** Use the table and sections below.
+
+## Where does X fit?
+| Concept | World | One line | Analogy to what I know |
+|---|---|---|---|
+| [[Object Storage]] | cloud | flat key → bytes store (S3, ADLS, GCS) | where [[Terraform State]] lives |
+| [[Parquet]] / [[Apache Arrow]] | data | files on disk / tables in memory | the things ledge versions / diffs |
+| [[Git Data Model]] | version control | snapshots, commits, refs, a DAG | `git log --graph` |
+| [[Three-Way Merge]] | version control | combine branches using their common ancestor | a PR merge |
+| [[Data Version Control]] | data | Git ideas over a data lake, zero-copy | [[LakeFS]], Delta time travel |
+| [[Write-Audit-Publish]] | data | write to a branch, check, merge to publish | a PR with CI, for data |
+| [[Cryptographic Hash Function]] | CS | bytes → fixed fingerprint (BLAKE3) | `sha256:` image digests |
+| [[Content-Addressable Storage]] | CS | store things under their hash | [[Container Image]] layers |
+| [[Merkle Tree]] | CS | tree of hashes: equal roots = equal trees | Git trees |
+| [[B-Tree]] | CS | sorted map in big blocks | a database index |
+| [[Prolly Tree]] | CS | B-tree with hash-chosen boundaries → history-independent | Dolt's storage |
+| [[Compare-and-Swap]] | distributed systems | "update only if still A" | k8s `resourceVersion` → 409 |
+| [[Conditional Writes]] | cloud | CAS over HTTP (`If-Match`, `If-None-Match`) | Terraform S3 `use_lockfile` |
+| [[Mark-and-Sweep Garbage Collection]] | CS | delete what nothing reachable references | `docker image prune`, but safe under concurrency |
+| [[Digital Signature]] | security | prove who produced the bytes (Ed25519) | signed Git commits, TLS certs |
+| [[Hash Chain]] | security | each record includes the previous hash (+ MAC) | Git history, CT logs |
+| [[OIDC]] | security | who is calling, via signed tokens | [[Workload Identity]] |
+| [[PyO3]] | tooling | Rust → Python extension modules | how [[Polars]] ships |
+| [[fsspec]] | tooling | one Python file API for many backends | `s3://` in pandas |
+| [[Clean-Room Design]] | legal | reimplement from docs, never from code | — |
+| [[Open Source Licensing]] | legal | permissive vs copyleft vs source-available; DCO vs CLA | — |
+| [[Architecture Decision Record]] | practice | one decision, its context, frozen | — |
+
+## Learning path (prerequisites first)
+1. **The problem**: [[Object Storage]] → [[Lakehouse]] → [[Parquet]]
+2. **Version control**: [[Git Data Model]] → [[Three-Way Merge]]
+3. **Versioning data**: [[Data Version Control]] → [[Write-Audit-Publish]] → [[LakeFS]]
+4. **Naming by content**: [[Cryptographic Hash Function]] → [[Content-Addressable Storage]] → [[Merkle Tree]]
+5. **Big sorted maps**: [[B-Tree]] → [[Prolly Tree]]
+6. **Atomicity without a database**: [[Compare-and-Swap]] → [[Conditional Writes]]
+7. **ledge-rs itself**: [[ledge-rs Storage Layout]] → [[ledge-rs Write and Commit Protocol]] → [[Mark-and-Sweep Garbage Collection]]
+8. **Serving it safely**: [[ledge-rs Architecture]] → [[OIDC]] → [[Kubernetes RBAC]] → [[Digital Signature]] → [[Hash Chain]] → [[ledge-rs Security Model]]
+9. **Using it from code**: [[PyO3]] → [[fsspec]] → [[Apache Arrow]]
+10. **Why the project looks like this**: [[Open Source Licensing]] → [[Clean-Room Design]] → [[Architecture Decision Record]]
+
+## ledge-rs itself
+- [[ledge-rs]]: the project note (status, roadmap, dev loop)
+- [[ledge-rs Architecture]]: crates, front doors, stateless server
+- [[ledge-rs Storage Layout]]: what's in the bucket, entry identity, format v1
+- [[ledge-rs Write and Commit Protocol]]: staging tokens, seal/build/publish, `commit_changes`, merge retries
+- [[ledge-rs Security Model]]: one storage identity, 5 layers, RBAC
+
+## Neighbors elsewhere in the vault
+- Platform: [[Kubernetes]], [[Helm]], [[Workload Identity]], [[Prometheus]], [[Grafana]]
+- Data stack: [[Delta Lake]], [[Polars]], [[Dagster]], [[dagster-delta]]
+- Tooling: [[Rust Toolchain]], [[uv]], [[mise]], [[GitHub Actions]]
+- Agents (ledge-rs is mostly agent-written): [[pi]], [[Claude Code]], [[Agent Security]]
+
+## Open questions
+- [ ] How do Delta Lake and Iceberg commits interact with a ledge merge (two layers of versioning)?
+- [ ] When is the S3 gateway worth its cost vs `ledge://` + embedded clients?
+- [ ] How would a Dagster IO manager map runs → branches (one branch per run vs per asset)?
+
+## References
+- ledge-rs, [README](https://github.com/guarapiche-labs/ledge-rs#readme) and [documentation site](https://guarapiche-labs.github.io/ledge-rs/)
+- ledge-rs, [design 0001: Core data model and protocols](https://github.com/guarapiche-labs/ledge-rs/blob/main/docs/design/0001-core-data-model.md)
+- lakeFS docs, [Versioning internals](https://docs.lakefs.io/concepts/internals/)
+- DoltHub docs, [Prolly Trees](https://www.dolthub.com/docs/architecture/storage-engine/prolly-tree/)

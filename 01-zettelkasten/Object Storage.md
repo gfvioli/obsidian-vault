@@ -58,9 +58,12 @@ pl.scan_parquet("gs://bucket/orders/*.parquet")
 - "Rename a folder" on S3/flat GCS = copy + delete of every object (slow, not atomic).
 - Egress and request (API call) costs often exceed storage costs for chatty workloads.
 - Enable versioning + lifecycle rules; block public access by default.
+- Objects are replaced whole (no append/partial update); for safe concurrent updates use [[Conditional Writes]] (`If-Match` / `If-None-Match`), which is how [[ledge-rs]] stores branch refs without a database.
 
 ## Related
 - [[AWS vs Azure vs GCP]]
+- [[Conditional Writes]]
+- [[Content-Addressable Storage]]
 - [[Delta Lake]]
 
 ## References

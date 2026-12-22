@@ -50,6 +50,8 @@ kubectl auth can-i delete pods -n dev --as system:serviceaccount:dev:ci
 
 ## Related
 - [[Workload Identity]]: ServiceAccount → cloud IAM
+- [[ledge-rs Security Model]]: the same binding shape (role + subject + scope) in an app
+- [[OIDC]]
 - [[Cloud IAM]]
 - [[Zero Trust]]
 - [[ConfigMap and Secret]]

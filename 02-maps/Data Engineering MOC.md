@@ -60,6 +60,11 @@ DataOps = DevOps practices ([[CI-CD]], [[Infrastructure as Code]], [[Observabili
 - [ ] dbt: where does it fit next to Dagster?
 - [ ] Data contracts & data quality checks (Dagster asset checks, Great Expectations, Soda)
 
+## Agent additions (2026-12-22)
+- Data versioning deep dive: [[ledge-rs MOC]] (guide: [[ledge-rs From the Ground Up]]), covering [[Data Version Control]], [[Write-Audit-Publish]], [[Prolly Tree]], [[Conditional Writes]]
+- My project: [[ledge-rs]]: Git-style version control for data lakes, in Rust
+- Python I/O: [[fsspec]] · Rust ↔ Python: [[PyO3]]
+
 ## References
 - [Fundamentals of Data Engineering (Reis & Housley)](https://www.oreilly.com/library/view/fundamentals-of-data/9781098108298/)
 - [Delta Lake](https://delta.io/)

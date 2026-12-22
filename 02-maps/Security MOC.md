@@ -47,6 +47,11 @@ created: 2026-12-15
 ## Supply chain (to write)
 - Image scanning (Trivy), signing (cosign), SBOMs
 
+## Agent additions (2026-12-22)
+- Identity: [[OIDC]] (ID tokens, JWKS, audience)
+- Integrity & provenance: [[Cryptographic Hash Function]] → [[Digital Signature]] (Ed25519) · [[Hash Chain]] (MACs, tamper-evident logs)
+- A worked example of all of it: [[ledge-rs Security Model]]
+
 ## References
 - [OWASP](https://owasp.org/)
 - [Kubernetes docs: Security](https://kubernetes.io/docs/concepts/security/)

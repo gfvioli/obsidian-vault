@@ -32,6 +32,7 @@ duckdb.sql("SELECT sum(a) FROM df").pl()   # DuckDB scans the Polars frame via A
 ## Related
 - [[Parquet]]
 - [[Polars]]
+- [[ledge-rs Architecture]]: row-level diffs of tables are computed on Arrow data
 
 ## References
 - [Apache Arrow](https://arrow.apache.org/)

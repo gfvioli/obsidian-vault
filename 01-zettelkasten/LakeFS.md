@@ -51,12 +51,18 @@ lakectl merge lakefs://analytics/etl-test lakefs://analytics/main
 ## LakeFS vs table-format time travel
 [[Delta Lake]] time travel versions **one table**; LakeFS versions **the whole repository** (many tables + files) atomically, with branches.
 
+## License change and ledge-rs
+Starting with **1.87.0**, lakeFS moved from Apache-2.0 to the **Business Source License 1.1** (earlier releases stay Apache-2.0)[^bsl]. [[ledge-rs]] is a clean-room, `MIT OR Apache-2.0` reinterpretation of its ideas, built from the public docs only (see [[Clean-Room Design]], [[Open Source Licensing]]). Key difference: lakeFS keeps refs and staging in a KV database; ledge-rs keeps everything in the bucket using [[Conditional Writes]].
+
 ## Related
 - [[GitOps]]
+- [[Data Version Control]]
+- [[ledge-rs]]
 - [[Delta Lake]]
 - [[Dagster]] (run assets against a LakeFS branch per environment)
 
 ## References
+[^bsl]: treeverse/lakeFS, [license change pull request #10536 (conversation)](https://github.com/treeverse/lakeFS/pull/10536).
 - [lakeFS docs](https://docs.lakefs.io/)
 - [lakectl CLI reference](https://docs.lakefs.io/reference/cli.html)
 - [lakeFS on GitHub](https://github.com/treeverse/lakeFS)

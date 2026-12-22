@@ -26,12 +26,14 @@ Entry point of the second brain. Pin this note (bookmark it) and start every ses
 - [[Cloud Providers MOC]]: AWS vs Azure vs GCP, name map & real differences
 - [[Agentic AI MOC]]: agents, harnesses, MCP, A2A, frameworks, platforms, demystified
 - [[Data Engineering MOC]]: Snowflake, Databricks, Dagster, Polars, LakeFS
+- [[ledge-rs MOC]]: Git-style versioning for data lakes, from the ground up (guide: [[ledge-rs From the Ground Up]])
 - [[Terminal Workflow MOC]]: my whole CLI toolbox (tmux, Neovim, fzf, …)
 
 ## Projects
 - [[Dotfiles]]: my machine setup (+ list of known issues)
 - [[ADK Experiments]]: my Google ADK agents
 - [[dagster-delta]]: Dagster IO managers for Delta Lake / Unity Catalog
+- [[ledge-rs]]: Git-style version control for data lakes, in Rust (clean-room lakeFS reinterpretation)
 
 ## Sources
 - [[DevOps Toolbox (YouTube)]]: Omer's channel & trainings

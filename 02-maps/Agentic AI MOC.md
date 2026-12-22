@@ -22,20 +22,20 @@ created: 2026-12-15
 Start with [[Agentic AI Stack]] (the layered mental model), then use the table below to place any new buzzword.
 
 ## Where does X fit?
-| Thing | Layer | What it is, in one line | Closest DevOps analogy |
-|---|---|---|---|
-| Claude, GPT, Gemini | **Model** | the text-in/text-out brain ([[LLM]]) | the CPU |
-| "an agent" | **Agent** | model + instructions + tools + loop ([[AI Agent]]) | a running service |
-| [[pi]], [[opencode]], [[Claude Code]], Codex CLI, Gemini CLI | **Harness** (ready-made agent app) | program that runs the loop, executes tools, manages context, sessions and UI ([[Agent Harness]]) | the OS + shell around the CPU |
-| [[OpenClaw]] | **Product / assistant** built on a harness | personal assistant in your chat apps; harness is a swappable plugin | an app built on a runtime |
-| [[Google ADK]], [[Microsoft Agent Framework]], LangGraph, OpenAI Agents SDK, Claude Agent SDK, pi SDK | **Framework / SDK** | libraries to *build your own* agents & workflows ([[Agent Frameworks]]) | Flask / Spring Boot |
-| [[Microsoft Foundry]], Gemini Enterprise Agent Platform, AWS Bedrock AgentCore | **Platform** (managed hosting) | run, scale, secure and observe agents in the cloud ([[Agent Platforms]]) | managed Kubernetes / Cloud Run |
-| [[MCP]] | **Protocol**: agent ↔ tools/data | one standard plug for tools | **LSP**, but for agents; or CSI/CNI for k8s |
-| [[A2A]] | **Protocol**: agent ↔ agent | agents calling *other agents* as opaque services | service-to-service API (gRPC/REST) |
-| [[Agent Skills]] (`SKILL.md`) | **Packaged know-how** | instructions + scripts loaded on demand | a runbook / Helm chart for a task |
-| [[AGENTS.md Format|AGENTS.md]] | **Repo instructions** | README for agents | `CONTRIBUTING.md` |
-| [[Ontology]] | **Knowledge / grounding** | shared business vocabulary + relationships agents can reason over | data catalog / semantic layer ([[Unity Catalog]]) |
-| [[RAG]], [[Agent Memory]] | **Knowledge / grounding** | getting the right facts into the context | caching / lookups |
+| Thing                                                                                                 | Layer                                      | What it is, in one line                                                                          | Closest DevOps analogy                            |                   |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------- | ----------------- |
+| Claude, GPT, Gemini                                                                                   | **Model**                                  | the text-in/text-out brain ([[LLM]])                                                             | the CPU                                           |                   |
+| "an agent"                                                                                            | **Agent**                                  | model + instructions + tools + loop ([[AI Agent]])                                               | a running service                                 |                   |
+| [[pi]], [[opencode]], [[Claude Code]], Codex CLI, Gemini CLI                                          | **Harness** (ready-made agent app)         | program that runs the loop, executes tools, manages context, sessions and UI ([[Agent Harness]]) | the OS + shell around the CPU                     |                   |
+| [[OpenClaw]]                                                                                          | **Product / assistant** built on a harness | personal assistant in your chat apps; harness is a swappable plugin                              | an app built on a runtime                         |                   |
+| [[Google ADK]], [[Microsoft Agent Framework]], LangGraph, OpenAI Agents SDK, Claude Agent SDK, pi SDK | **Framework / SDK**                        | libraries to *build your own* agents & workflows ([[Agent Frameworks]])                          | Flask / Spring Boot                               |                   |
+| [[Microsoft Foundry]], Gemini Enterprise Agent Platform, AWS Bedrock AgentCore                        | **Platform** (managed hosting)             | run, scale, secure and observe agents in the cloud ([[Agent Platforms]])                         | managed Kubernetes / Cloud Run                    |                   |
+| [[MCP]]                                                                                               | **Protocol**: agent ↔ tools/data           | one standard plug for tools                                                                      | **LSP**, but for agents; or CSI/CNI for k8s       |                   |
+| [[A2A]]                                                                                               | **Protocol**: agent ↔ agent                | agents calling *other agents* as opaque services                                                 | service-to-service API (gRPC/REST)                |                   |
+| [[Agent Skills]] (`SKILL.md`)                                                                         | **Packaged know-how**                      | instructions + scripts loaded on demand                                                          | a runbook / Helm chart for a task                 |                   |
+| [[AGENTS.md Format]]                                                                                  | AGENTS.md                                  | **Repo instructions**                                                                            | README for agents                                 | `CONTRIBUTING.md` |
+| [[Ontology]]                                                                                          | **Knowledge / grounding**                  | shared business vocabulary + relationships agents can reason over                                | data catalog / semantic layer ([[Unity Catalog]]) |                   |
+| [[RAG]], [[Agent Memory]]                                                                             | **Knowledge / grounding**                  | getting the right facts into the context                                                         | caching / lookups                                 |                   |
 
 ## Concepts
 - [[LLM]]: tokens, context windows, why models are stateless
