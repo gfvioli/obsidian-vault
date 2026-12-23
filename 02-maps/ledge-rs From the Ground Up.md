@@ -59,7 +59,7 @@ Consumers only read `main`. A merge makes all of run 42's files appear **at once
 
 ledge-rs reimplements the ideas of [[LakeFS]], from its public docs only (why: Chapter 9).
 
-*Going deeper:* [[Apache Iceberg]], [[Delta Lake]] and [[Apache Hudi]] (table formats that sit *inside* a ledge repo), [[Hive Partitioning]] (how lakes lay out files), [[Row-Level Diff]] (the "audit" step), [[marimo]] (the demo notebook).
+*Going deeper:* [[Apache Iceberg]], [[Delta Lake]] (and its [[Delta Lake Transaction Log|transaction log]]) and [[Apache Hudi]] (table formats that sit *inside* a ledge repo), [[Hive Partitioning]] (how lakes lay out files), [[Row-Level Diff]] (the "audit" step), [[marimo]] (the demo notebook).
 
 **Check yourself:** What does zero-copy branching require of data files? (Hint: they must never change in place.) Why is a merge "publishing"?
 
@@ -128,7 +128,7 @@ Then the security story, in [[ledge-rs Security Model]]:
 - **What may you do?** Four roles (reader, writer, maintainer, admin), like [[Kubernetes RBAC]]. `main` is protected: merges only, by maintainers.
 - **The catch:** anyone with raw bucket access bypasses ledge. So only ledge's identity may touch the bucket, and ledge makes its own records trustworthy: [[Digital Signature|signed commits]] (forgeries are detectable) and a MAC-chained [[Hash Chain|audit log]] (who moved which branch).
 
-*Going deeper:* [[Rate Limiting]], [[Password Hashing]], [[Immutable Storage]], [[Presigned URL]], [[REST API Design]] and [[OpenAPI]] (the HTTP API), [[Server-Side Rendering]] and [[Session Cookies and CSRF]] (the web UI), [[Prometheus Alerting]] and [[Backup and Restore]] (operating it), [[JSON Schema]] (the Helm chart).
+*Going deeper:* [[Rate Limiting]], [[Password Hashing]], [[Immutable Storage]], [[Presigned URL]], [[REST API Design]] and [[OpenAPI]] (the HTTP API), [[Server-Side Rendering]] and [[Session Cookies and CSRF]] (the web UI), [[Prometheus Alerting]], [[SLOs and Error Budgets]] and [[Backup and Restore]] (operating it), [[JSON Schema]], [[Horizontal Pod Autoscaler]] and [[PodDisruptionBudget]] (the Helm chart), [[Bucket Policies]] and [[Envelope Encryption]] (locking the bucket down).
 
 **Check yourself:** Content-addressing already detects *changed* commits; what attack do signatures stop that hashes can't? Why does an unreadable repo return 404 instead of 403?
 
@@ -137,7 +137,7 @@ Then the security story, in [[ledge-rs Security Model]]:
 - **`ledge://` paths**: an [[fsspec]] filesystem, so `pd.read_parquet("ledge://silver/main~1/customers.parquet")` reads yesterday's version.
 - **Row diffs**: tables are read into [[Apache Arrow]] and compared row by row: "which customers were added or removed by run 42?"
 
-*Going deeper:* [[Rust Traits]], [[Rust Async and Tokio]], [[Cargo Features]] (to read the Rust code), [[Apache DataFusion]] and [[DuckDB]] (SQL over versioned files).
+*Going deeper:* [[Rust Traits]], [[Rust Async and Tokio]], [[Cargo Features]] (to read the Rust code), [[Apache DataFusion]] and [[DuckDB]] (SQL over versioned files), [[Arrow C Data Interface]] (how row diffs reach Polars without copies).
 
 **Check yourself:** Why is reading "a branch" through `ledge://` pinned to one commit while a file is open?
 

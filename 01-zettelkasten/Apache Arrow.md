@@ -30,6 +30,7 @@ duckdb.sql("SELECT sum(a) FROM df").pl()   # DuckDB scans the Polars frame via A
 ```
 
 ## Related
+- [[Arrow C Data Interface]]: zero-copy exchange between libraries (PyCapsule)
 - [[Parquet]]
 - [[Polars]]
 - [[ledge-rs Architecture]]: row-level diffs of tables are computed on Arrow data

@@ -58,6 +58,7 @@ All three are open table formats with similar goals. Iceberg has broad engine su
 - On S3, multi-writer safety historically needed a locking provider (DynamoDB); newer delta-rs versions support S3 conditional writes.
 
 ## Related
+- [[Delta Lake Transaction Log]]: the `_delta_log` in depth
 - [[Apache Iceberg]]: the main alternative table format
 - [[Apache Hudi]]: the upsert-oriented third option
 - [[Object Storage]]: where the files live (S3 / ADLS / GCS URIs)

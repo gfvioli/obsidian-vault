@@ -66,6 +66,7 @@ promtool test rules tests.yaml          # unit-test alerts against synthetic ser
 ```
 
 ## Related
+- [[SLOs and Error Budgets]]: burn-rate alerting
 - [[Prometheus]]
 - [[Observability]]
 - [[Helm]]

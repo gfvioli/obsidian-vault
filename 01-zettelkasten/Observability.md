@@ -36,6 +36,7 @@ The ability to understand a system's internal state from its outputs. **Monitori
 - **SLI → SLO → error budget**: alert on user-facing symptoms
 
 ## Related
+- [[SLOs and Error Budgets]]
 - [[Prometheus]]
 - [[Grafana]]
 - [[OpenTelemetry]]

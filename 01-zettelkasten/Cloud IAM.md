@@ -38,6 +38,7 @@ All three answer *who can do what on which resource*, but the grammar differs.
 - Guardrails at the top of the [[Cloud Resource Hierarchy]]
 
 ## Related
+- [[Bucket Policies]]: explicit deny and SCPs in practice · [[Envelope Encryption]]: KMS key policies
 - [[Zero Trust]]
 - [[Secrets Management]]
 

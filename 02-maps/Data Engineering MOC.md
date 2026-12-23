@@ -69,6 +69,7 @@ DataOps = DevOps practices ([[CI-CD]], [[Infrastructure as Code]], [[Observabili
 - More formats & layout: [[Apache Hudi]] · [[Hive Partitioning]]
 - Notebooks: [[marimo]]
 - Incremental processing: [[Change Data Capture]]
+- Inside the formats: [[Delta Lake Transaction Log]] · [[Arrow C Data Interface]] (zero-copy between Polars, pyarrow, DuckDB)
 
 ## References
 - [Fundamentals of Data Engineering (Reis & Housley)](https://www.oreilly.com/library/view/fundamentals-of-data/9781098108298/)

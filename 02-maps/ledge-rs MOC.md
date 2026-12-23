@@ -71,6 +71,11 @@ Everything needed to understand [[ledge-rs]] (Git-style version control for data
 | [[Prometheus Alerting]] | observability | PromQL rules → Alertmanager | kube-prometheus-stack |
 | [[Backup and Restore]] | operations | RPO/RTO, consistent copies of a live lake | Velero, for buckets |
 | [[Change Data Capture]] | data | stream of row changes from a DB | Debezium, Delta CDF |
+| [[Horizontal Pod Autoscaler]] / [[PodDisruptionBudget]] | k8s | scale replicas on a metric / keep N pods during drains | the ledge chart's `autoscaling` / `podDisruptionBudget` |
+| [[SLOs and Error Budgets]] | observability | reliability targets and burn-rate alerts | SRE book |
+| [[Bucket Policies]] / [[Envelope Encryption]] | security | explicit-deny resource policies, SCPs / KMS data keys, a second gate | [[Cloud IAM]] |
+| [[Arrow C Data Interface]] | data | zero-copy Arrow between libraries (PyCapsule) | Polars ↔ pyarrow |
+| [[Delta Lake Transaction Log]] | data | `_delta_log/N.json` add/remove actions, put-if-absent commits | ledge's commit + CAS |
 | [[Property-Based Testing]] / [[Golden File Testing]] | practice | random inputs vs a property / compare against a frozen file | Hypothesis / snapshot tests |
 
 ## Learning path (prerequisites first)
@@ -98,7 +103,9 @@ After the learning path, these fill in the details the core notes gloss over:
 - **Running it locally**: [[S3-Compatible Storage]] (RustFS, Azurite) · [[marimo]] (the demo notebook)
 - **More table formats**: [[Apache Hudi]] · [[Change Data Capture]]
 - **The HTTP surface**: [[REST API Design]] · [[OpenAPI]] · [[Server-Side Rendering]] · [[Session Cookies and CSRF]]
-- **Operating it**: [[JSON Schema]] (Helm values) · [[Prometheus Alerting]] · [[Backup and Restore]]
+- **Operating it**: [[JSON Schema]] (Helm values) · [[Prometheus Alerting]] · [[SLOs and Error Budgets]] · [[Backup and Restore]] · [[Horizontal Pod Autoscaler]] · [[PodDisruptionBudget]]
+- **Locking the bucket down**: [[Bucket Policies]] · [[Envelope Encryption]]
+- **Inside the formats**: [[Delta Lake Transaction Log]] · [[Arrow C Data Interface]]
 
 ## ledge-rs itself
 - [[ledge-rs]]: the project note (status, roadmap, dev loop)

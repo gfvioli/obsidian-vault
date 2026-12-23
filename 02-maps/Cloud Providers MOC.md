@@ -48,6 +48,7 @@ The three hyperscalers (AWS, Azure, Google Cloud) offer *roughly* the same build
 - Object storage mechanics: [[Consistency Models]] · [[Conditional Writes]] · [[Multipart Upload]] · [[Presigned URL]] · [[Immutable Storage]]
 - Local/CI stand-ins: [[S3-Compatible Storage]] (RustFS, MinIO, Azurite)
 - Recovery: [[Backup and Restore]] (RPO/RTO, versioning, replication)
+- Locking down data: [[Bucket Policies]] · [[Envelope Encryption]]
 
 ## Open questions
 - [ ] Egress pricing differences between the three: write a note

@@ -54,6 +54,7 @@ kubectl set image deploy/web web=ghcr.io/me/web:1.4.3   # imperative, avoid with
 - Stateful apps → StatefulSet (stable names + per-pod volumes).
 
 ## Related
+- [[Horizontal Pod Autoscaler]] · [[PodDisruptionBudget]]
 - [[Pod]]
 - [[Kubernetes Service]]
 - [[Reconciliation Loop]]

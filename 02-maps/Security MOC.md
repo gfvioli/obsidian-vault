@@ -55,6 +55,7 @@ created: 2026-12-15
 - Supply chain: [[Software Supply Chain Security]] (SBOM, SLSA provenance, trusted publishing)
 - Storage that even admins can't erase: [[Immutable Storage]]
 - Web apps: [[Session Cookies and CSRF]] · recovery: [[Backup and Restore]]
+- Cloud data protection: [[Bucket Policies]] (explicit deny, SCPs) · [[Envelope Encryption]] (KMS)
 
 ## References
 - [OWASP](https://owasp.org/)
