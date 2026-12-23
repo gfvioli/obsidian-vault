@@ -49,6 +49,7 @@ kubectl auth can-i delete pods -n dev --as system:serviceaccount:dev:ci
 - Avoid `cluster-admin` for CI/CD; [[ArgoCD]] Projects can restrict what each app can deploy.
 
 ## Related
+- [[Pod Security Standards]]: what pods may do, once RBAC lets them be created
 - [[Workload Identity]]: ServiceAccount → cloud IAM
 - [[ledge-rs Security Model]]: the same binding shape (role + subject + scope) in an app
 - [[OIDC]]

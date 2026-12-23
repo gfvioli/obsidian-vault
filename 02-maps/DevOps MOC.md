@@ -45,6 +45,7 @@ plan → code → build → test → release → deploy → operate → monitor 
 - Reliability building blocks: [[Idempotency]] · [[Exponential Backoff and Jitter]] · [[SLOs and Error Budgets]] · [[Graceful Shutdown]]
 - Recording decisions: [[Architecture Decision Record]]
 - A worked example of many of these in one codebase: [[ledge-rs MOC]]
+- Your open questions: [[DORA Metrics]] · [[Platform Engineering vs SRE]]
 
 ## Open questions
 - [ ] DORA metrics: how do I measure my team?

@@ -52,6 +52,7 @@ The same thinking applies to the data: `ledge verify` checks signed commits ([[D
 - Provenance proves *where* something was built, not that the source was benign.
 
 ## Related
+- [[Image Scanning and Signing]]: Trivy and cosign in practice
 - [[GitHub Actions]]
 - [[Container Image]]
 - [[Secrets Management]]

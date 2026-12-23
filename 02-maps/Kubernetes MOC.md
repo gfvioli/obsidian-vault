@@ -50,6 +50,8 @@ created: 2026-12-15
 - Validating chart values: [[JSON Schema]] (`values.schema.json`)
 - Scaling and availability: [[Horizontal Pod Autoscaler]] · [[PodDisruptionBudget]] · [[Topology Spread Constraints]]
 - Zero-downtime basics: [[Kubernetes Probes]] · [[Graceful Shutdown]]
+- Workloads you had as *to write*: [[StatefulSet]] · [[DaemonSet]] · [[Job and CronJob]]
+- Pod hardening: [[Pod Security Standards]]
 
 ## Packaging & deploying
 - [[Helm]]

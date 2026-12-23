@@ -49,6 +49,7 @@ The three hyperscalers (AWS, Azure, Google Cloud) offer *roughly* the same build
 - Local/CI stand-ins: [[S3-Compatible Storage]] (RustFS, MinIO, Azurite)
 - Recovery: [[Backup and Restore]] (RPO/RTO, versioning, replication)
 - Locking down data: [[Bucket Policies]] · [[Envelope Encryption]]
+- Your open question on egress: [[Cloud Egress Costs]]
 
 ## Open questions
 - [ ] Egress pricing differences between the three: write a note

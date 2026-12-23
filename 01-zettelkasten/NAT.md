@@ -28,6 +28,7 @@ Rewriting IP addresses/ports of packets as they pass a router.
 - kube-proxy uses iptables DNAT to implement [[Kubernetes Service]]s.
 
 ## Related
+- [[Cloud Egress Costs]]: NAT gateway processing fees
 - [[CIDR and Subnetting]]
 - [[Kubernetes Networking]]
 

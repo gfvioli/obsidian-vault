@@ -57,6 +57,7 @@ created: 2026-12-15
 - Web apps: [[Session Cookies and CSRF]] · recovery: [[Backup and Restore]]
 - Cloud data protection: [[Bucket Policies]] (explicit deny, SCPs) · [[Envelope Encryption]] (KMS)
 - Operations: [[Key Rotation]] (overlap, then retire)
+- Your *to write* items: [[Pod Security Standards]] · [[Image Scanning and Signing]] (Trivy, cosign, keyless)
 
 ## References
 - [OWASP](https://owasp.org/)

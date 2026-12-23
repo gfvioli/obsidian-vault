@@ -44,6 +44,7 @@ ENTRYPOINT ["/app"]
 - Secrets copied into a layer stay in history even if deleted later.
 
 ## Related
+- [[Image Scanning and Signing]]
 - [[Distroless Images]]: minimal runtime images, built multi-stage
 - [[Container]]
 - [[Docker]]

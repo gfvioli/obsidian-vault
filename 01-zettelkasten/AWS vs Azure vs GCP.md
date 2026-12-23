@@ -96,6 +96,7 @@ AWS **CloudFormation/CDK** (stacks track resources) · Azure **ARM/Bicep** (depl
 - GCP: strong data/Kubernetes/networking primitives (global VPC, global LB, GKE, BigQuery); project-centric simplicity.
 
 ## Related
+- [[Cloud Egress Costs]]
 - [[Cloud Service Name Map]]
 - [[Cloud Providers MOC]]
 

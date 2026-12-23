@@ -47,6 +47,7 @@ dev push → GitHub Actions (test, build, scan, push image)
 - Verifying what you ship: [[Software Supply Chain Security]]
 - Busy branches: [[Merge Queue]]
 - Local guardrails: [[Git Hooks]] (and why CI must repeat them)
+- Pipeline security: [[Image Scanning and Signing]] · measuring delivery: [[DORA Metrics]]
 
 ## Open questions
 - [ ] Argo Rollouts for canary deployments?
