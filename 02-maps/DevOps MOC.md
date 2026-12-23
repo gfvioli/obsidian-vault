@@ -41,6 +41,11 @@ plan → code → build → test → release → deploy → operate → monitor 
 - **Immutable artifacts**: build once, promote the same [[Container Image]] across envs.
 - **Shift left**: test & scan security early in [[CI-CD]].
 
+## Agent additions (2026-12-22)
+- Reliability building blocks: [[Idempotency]] · [[Exponential Backoff and Jitter]] · [[SLOs and Error Budgets]] · [[Graceful Shutdown]]
+- Recording decisions: [[Architecture Decision Record]]
+- A worked example of many of these in one codebase: [[ledge-rs MOC]]
+
 ## Open questions
 - [ ] DORA metrics: how do I measure my team?
 - [ ] Platform engineering vs DevOps vs SRE?

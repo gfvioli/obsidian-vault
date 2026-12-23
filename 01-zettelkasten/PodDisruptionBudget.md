@@ -46,6 +46,7 @@ The chart enables a PDB **by default** with `minAvailable: 1`, alongside `replic
 - Pair with a [[Horizontal Pod Autoscaler]]'s `minReplicas` ≥ 2, or the budget has nothing to spare.
 
 ## Related
+- [[Topology Spread Constraints]]: protection against involuntary disruptions
 - [[Horizontal Pod Autoscaler]]
 - [[Deployment]]
 - [[Pod]]

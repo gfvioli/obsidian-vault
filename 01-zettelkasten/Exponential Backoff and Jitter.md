@@ -60,6 +60,7 @@ else:
 - Retries multiply across layers (client × SDK × proxy). Retry in one place.
 
 ## Related
+- [[Idempotency]]: what makes retries safe
 - [[Compare-and-Swap]]
 - [[Rate Limiting]]
 - [[Reconciliation Loop]]: controllers requeue with backoff too

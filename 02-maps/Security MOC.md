@@ -56,6 +56,7 @@ created: 2026-12-15
 - Storage that even admins can't erase: [[Immutable Storage]]
 - Web apps: [[Session Cookies and CSRF]] · recovery: [[Backup and Restore]]
 - Cloud data protection: [[Bucket Policies]] (explicit deny, SCPs) · [[Envelope Encryption]] (KMS)
+- Operations: [[Key Rotation]] (overlap, then retire)
 
 ## References
 - [OWASP](https://owasp.org/)

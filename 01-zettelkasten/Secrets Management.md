@@ -44,6 +44,7 @@ AWS Secrets Manager · Azure Key Vault · GCP Secret Manager, see [[Cloud Servic
 - Scan repos for leaks (gitleaks, trufflehog) in [[CI-CD]]
 
 ## Related
+- [[Key Rotation]]
 - [[ConfigMap and Secret]]
 - [[GitOps]]
 - [[Zero Trust]]

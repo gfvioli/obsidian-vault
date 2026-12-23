@@ -72,6 +72,9 @@ A big part of [[DevOps Toolbox (YouTube)]] is the "live in the terminal" workflo
 ## Misc
 - [[espanso]] · [[GNU Stow]] · [[Misc Terminal Apps]]
 
+## Agent additions (2026-12-22)
+- [[Git Hooks]]: pre-commit / commit-msg / pre-push, sharing them with `core.hooksPath`
+
 ## To explore
 - [ ] Atuin (shell history sync)
 - [ ] sesh (session manager, Omer covered it)

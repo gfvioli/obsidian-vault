@@ -48,6 +48,7 @@ Exactly that flow[^ledge]. The release PR bumps the workspace `Cargo.toml`, `Car
 - PRs opened by the default `GITHUB_TOKEN` don't trigger other workflows, so CI won't run on the release PR by itself (ledge-rs documents the workaround).
 
 ## Related
+- [[Git Hooks]]: `commit-msg` can enforce the format locally
 - [[GitHub Actions]]
 - [[CI-CD]]
 - [[Jujutsu]]: commit messages matter there too

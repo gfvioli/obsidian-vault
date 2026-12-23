@@ -54,6 +54,7 @@ kubectl exec -it web -- sh
 - A missing readiness probe means traffic arrives before the app is ready.
 
 ## Related
+- [[Kubernetes Probes]] · [[Graceful Shutdown]] · [[Topology Spread Constraints]]
 - [[Deployment]]
 - [[Kubernetes Service]]: selects pods by labels
 - [[ConfigMap and Secret]]

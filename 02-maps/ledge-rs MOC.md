@@ -104,7 +104,8 @@ After the learning path, these fill in the details the core notes gloss over:
 - **More table formats**: [[Apache Hudi]] · [[Change Data Capture]]
 - **The HTTP surface**: [[REST API Design]] · [[OpenAPI]] · [[Server-Side Rendering]] · [[Session Cookies and CSRF]]
 - **Operating it**: [[JSON Schema]] (Helm values) · [[Prometheus Alerting]] · [[SLOs and Error Budgets]] · [[Backup and Restore]] · [[Horizontal Pod Autoscaler]] · [[PodDisruptionBudget]]
-- **Locking the bucket down**: [[Bucket Policies]] · [[Envelope Encryption]]
+- **Locking the bucket down**: [[Bucket Policies]] · [[Envelope Encryption]] · [[Key Rotation]]
+- **General ops notes with a ledge-rs example inside**: [[Kubernetes Probes]] · [[Graceful Shutdown]] · [[Structured Logging]] · [[Idempotency]] · [[Git Hooks]] · [[Topology Spread Constraints]]
 - **Inside the formats**: [[Delta Lake Transaction Log]] · [[Arrow C Data Interface]]
 
 ## ledge-rs itself

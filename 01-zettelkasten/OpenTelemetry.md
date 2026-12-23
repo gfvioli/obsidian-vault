@@ -24,6 +24,7 @@ A CNCF vendor-neutral standard + SDKs + Collector for producing **traces, metric
 - **Context propagation** (`traceparent` header), which links spans across services
 
 ## Related
+- [[Structured Logging]]
 - [[Observability]]
 - [[Grafana]]
 - [[Service Mesh]] (can emit spans too)

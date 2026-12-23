@@ -37,6 +37,7 @@ loop forever:
 - Declarative: "there should be 3 pods" (`kubectl apply`, [[Terraform]])
 
 ## Related
+- [[Idempotency]]: why reconcile loops can retry forever safely
 - [[Agent Loop]]: the same idea, with an LLM as the controller
 - [[Kubernetes Architecture]]
 - [[Operators and CRDs]]

@@ -48,7 +48,8 @@ created: 2026-12-15
 ## Agent additions (2026-12-22)
 - Minimal, non-root images: [[Distroless Images]] (multi-stage builds, cargo-chef)
 - Validating chart values: [[JSON Schema]] (`values.schema.json`)
-- Scaling and availability: [[Horizontal Pod Autoscaler]] · [[PodDisruptionBudget]]
+- Scaling and availability: [[Horizontal Pod Autoscaler]] · [[PodDisruptionBudget]] · [[Topology Spread Constraints]]
+- Zero-downtime basics: [[Kubernetes Probes]] · [[Graceful Shutdown]]
 
 ## Packaging & deploying
 - [[Helm]]

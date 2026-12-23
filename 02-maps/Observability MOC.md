@@ -29,6 +29,7 @@ created: 2026-12-15
 ## Agent additions (2026-12-22)
 - [[Prometheus Alerting]]: rules, `for`, PrometheusRule/ServiceMonitor, symptom and staleness alerts (touches your open question on alerting philosophy)
 - [[SLOs and Error Budgets]]: SLI/SLO/SLA, burn-rate alerts (your open question on SLOs)
+- [[Structured Logging]]: JSON logs, request ids, levels
 
 ## Open questions
 - [ ] SLI / SLO / error budgets: write a note
