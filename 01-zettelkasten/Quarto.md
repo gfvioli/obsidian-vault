@@ -30,6 +30,7 @@ quarto convert notebook.ipynb     # → .qmd
 ```
 
 ## Related
+- [[marimo]]: reactive notebooks stored as Python
 - [[Polars]] (analysis notebooks)
 - [[presenterm]]
 

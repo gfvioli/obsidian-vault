@@ -59,7 +59,7 @@ Consumers only read `main`. A merge makes all of run 42's files appear **at once
 
 ledge-rs reimplements the ideas of [[LakeFS]], from its public docs only (why: Chapter 9).
 
-*Going deeper:* [[Apache Iceberg]] and [[Delta Lake]] (table formats that sit *inside* a ledge repo), [[Row-Level Diff]] (the "audit" step).
+*Going deeper:* [[Apache Iceberg]], [[Delta Lake]] and [[Apache Hudi]] (table formats that sit *inside* a ledge repo), [[Hive Partitioning]] (how lakes lay out files), [[Row-Level Diff]] (the "audit" step), [[marimo]] (the demo notebook).
 
 **Check yourself:** What does zero-copy branching require of data files? (Hint: they must never change in place.) Why is a merge "publishing"?
 
@@ -87,7 +87,7 @@ Most systems keep "where does `main` point?" in a database with transactions. le
 - **[[Compare-and-Swap]]**: "set `main` to `c3` **only if** it's still `c2`". If two merges race, one wins; the other is told, re-reads, recomputes, retries (optimistic concurrency). Same as Kubernetes' `resourceVersion` → `409 Conflict`.
 - **[[Conditional Writes]]**: object stores offer exactly this over HTTP. `If-None-Match: *` = create only if absent. `If-Match: <etag>` = replace only if unchanged. S3, Azure and GCS all support it.
 
-*Going deeper:* [[Consistency Models]] (the guarantee all of this rests on), [[Exponential Backoff and Jitter]] (how losers retry), [[object_store]] (the Rust API for it).
+*Going deeper:* [[Consistency Models]] (the guarantee all of this rests on), [[Exponential Backoff and Jitter]] (how losers retry), [[Merge Queue]] (when too many merges target `main`), [[S3-Compatible Storage]] (testing it locally), [[object_store]] (the Rust API for it).
 
 **Check yourself:** What is the "lost update" problem? What's the ABA problem, and how does a `seq` counter in each branch state prevent it?
 
@@ -146,7 +146,7 @@ Then the security story, in [[ledge-rs Security Model]]:
 - [[Clean-Room Design]]: ledge-rs is written from lakeFS's *public prose docs* only, never its code, and since it's mostly written by AI agents, a tool-enforced "wall" keeps lakeFS source out of every agent's context.
 - [[Architecture Decision Record|ADRs and design notes]]: every important choice is written down with its context, alternatives and evidence. Most numbers in this guide come from measured experiments in `docs/verification/`.
 
-- *Going deeper:* [[Conventional Commits]] and [[Software Supply Chain Security]] (how releases are cut and verified).
+- *Going deeper:* [[Conventional Commits]], [[Software Supply Chain Security]] and [[Distroless Images]] (how releases are built, cut and verified).
 
 ## Graduation
 You're ready for the real thing. In order:

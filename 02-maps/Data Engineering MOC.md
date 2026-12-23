@@ -66,6 +66,8 @@ DataOps = DevOps practices ([[CI-CD]], [[Infrastructure as Code]], [[Observabili
 - Python I/O: [[fsspec]] · Rust ↔ Python: [[PyO3]] · Rust I/O: [[object_store]]
 - Table formats & engines: [[Apache Iceberg]] · [[DuckDB]] · [[Apache DataFusion]]
 - Reviewing data changes: [[Row-Level Diff]]
+- More formats & layout: [[Apache Hudi]] · [[Hive Partitioning]]
+- Notebooks: [[marimo]]
 
 ## References
 - [Fundamentals of Data Engineering (Reis & Housley)](https://www.oreilly.com/library/view/fundamentals-of-data/9781098108298/)

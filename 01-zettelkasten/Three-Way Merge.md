@@ -64,6 +64,7 @@ git merge-base main feature                # the base Git would use
 - [[Git Data Model]]
 - [[Write-Audit-Publish]]: merge = publish
 - [[ledge-rs Write and Commit Protocol]]
+- [[Merge Queue]]: when many merges target one branch
 
 ## References
 [^mergebase]: Git docs, [git-merge-base](https://git-scm.com/docs/git-merge-base).

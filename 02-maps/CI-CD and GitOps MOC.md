@@ -45,6 +45,7 @@ dev push → GitHub Actions (test, build, scan, push image)
 ## Agent additions (2026-12-22)
 - Release automation: [[Conventional Commits]] (+ release-please, SemVer)
 - Verifying what you ship: [[Software Supply Chain Security]]
+- Busy branches: [[Merge Queue]]
 
 ## Open questions
 - [ ] Argo Rollouts for canary deployments?

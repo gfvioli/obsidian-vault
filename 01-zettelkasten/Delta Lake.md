@@ -59,6 +59,7 @@ All three are open table formats with similar goals. Iceberg has broad engine su
 
 ## Related
 - [[Apache Iceberg]]: the main alternative table format
+- [[Apache Hudi]]: the upsert-oriented third option
 - [[Object Storage]]: where the files live (S3 / ADLS / GCS URIs)
 - [[Lakehouse]]
 - [[Unity Catalog]]

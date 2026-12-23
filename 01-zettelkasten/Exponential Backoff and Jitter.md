@@ -64,6 +64,7 @@ else:
 - [[Rate Limiting]]
 - [[Reconciliation Loop]]: controllers requeue with backoff too
 - [[Load Balancer]]
+- [[Merge Queue]]: the structural fix when backoff isn't enough
 
 ## References
 [^aws]: AWS Architecture Blog, [Exponential Backoff And Jitter](https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/) (Marc Brooker, 2015).

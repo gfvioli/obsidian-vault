@@ -59,6 +59,12 @@ Everything needed to understand [[ledge-rs]] (Git-style version control for data
 | [[Rate Limiting]] / [[Password Hashing]] | security | 429 + token buckets / Argon2id | API gateway limits |
 | [[Software Supply Chain Security]] / [[Conventional Commits]] | practice | SBOM, provenance, trusted publishing / release automation | image digests, changelogs |
 | [[Rust Traits]] / [[Rust Async and Tokio]] / [[Cargo Features]] | Rust | interfaces / async I/O / compile-time switches | Python Protocols / asyncio / extras |
+| [[Merge Queue]] | version control | line up merges into a hot branch | GitHub merge queue |
+| [[Hive Partitioning]] | data | `column=value/` directories | Spark/Polars partition pruning |
+| [[Apache Hudi]] | data | upsert-heavy table format (CoW vs MoR) | [[Delta Lake]] |
+| [[S3-Compatible Storage]] | cloud | RustFS, MinIO, Azurite: local/CI stores | LocalStack |
+| [[Distroless Images]] | containers | images with only the app (no shell) | `FROM scratch`, almost |
+| [[marimo]] | tooling | reactive notebooks stored as `.py` | Jupyter, Git-friendly |
 | [[Property-Based Testing]] / [[Golden File Testing]] | practice | random inputs vs a property / compare against a frozen file | Hypothesis / snapshot tests |
 
 ## Learning path (prerequisites first)
@@ -81,7 +87,10 @@ After the learning path, these fill in the details the core notes gloss over:
 - **Serving it**: [[Rate Limiting]] · [[Password Hashing]]
 - **Data around it**: [[Row-Level Diff]] · [[Apache DataFusion]] · [[DuckDB]] · [[Apache Iceberg]]
 - **Reading the Rust code**: [[Rust Traits]] · [[Rust Async and Tokio]] · [[Cargo Features]] · [[Rust Toolchain]]
-- **Shipping it**: [[Conventional Commits]] · [[Software Supply Chain Security]]
+- **Shipping it**: [[Conventional Commits]] · [[Software Supply Chain Security]] · [[Distroless Images]]
+- **Scaling it**: [[Merge Queue]] (hot-branch merges, v0.2) · [[Hive Partitioning]] (huge flat directories)
+- **Running it locally**: [[S3-Compatible Storage]] (RustFS, Azurite) · [[marimo]] (the demo notebook)
+- **More table formats**: [[Apache Hudi]]
 
 ## ledge-rs itself
 - [[ledge-rs]]: the project note (status, roadmap, dev loop)

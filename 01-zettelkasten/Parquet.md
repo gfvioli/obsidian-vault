@@ -29,6 +29,7 @@ file → **row groups** → **column chunks** → pages. A footer holds the sche
 - Parquet files are immutable; updates need a table format ([[Delta Lake]]).
 
 ## Related
+- [[Hive Partitioning]]: how Parquet files are laid out in directories
 - [[Apache Arrow]]
 - [[Delta Lake]]
 - [[Polars]]

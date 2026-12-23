@@ -49,6 +49,7 @@ ledge-rs versions *files under paths*, so an Iceberg table inside a ledge repo i
 - [[Lakehouse]]
 - [[Data Version Control]]: Nessie adds Git-like commits across Iceberg tables
 - [[Parquet]]
+- [[Apache Hudi]] · [[Hive Partitioning]]
 
 ## References
 [^spec]: Apache Iceberg, [Table spec](https://iceberg.apache.org/spec/).

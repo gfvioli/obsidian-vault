@@ -65,6 +65,7 @@ pl.scan_parquet("gs://bucket/orders/*.parquet")
 - [[Conditional Writes]]
 - [[Content-Addressable Storage]]
 - [[Consistency Models]] · [[Multipart Upload]] · [[Presigned URL]] · [[Immutable Storage]] · [[object_store]]
+- [[S3-Compatible Storage]]: RustFS, MinIO, Azurite
 - [[Delta Lake]]
 
 ## References

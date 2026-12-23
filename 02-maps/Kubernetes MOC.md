@@ -45,6 +45,9 @@ created: 2026-12-15
 ## Extending
 - [[Operators and CRDs]]
 
+## Agent additions (2026-12-22)
+- Minimal, non-root images: [[Distroless Images]] (multi-stage builds, cargo-chef)
+
 ## Packaging & deploying
 - [[Helm]]
 - [[Kustomize]]
