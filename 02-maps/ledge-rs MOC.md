@@ -65,6 +65,12 @@ Everything needed to understand [[ledge-rs]] (Git-style version control for data
 | [[S3-Compatible Storage]] | cloud | RustFS, MinIO, Azurite: local/CI stores | LocalStack |
 | [[Distroless Images]] | containers | images with only the app (no shell) | `FROM scratch`, almost |
 | [[marimo]] | tooling | reactive notebooks stored as `.py` | Jupyter, Git-friendly |
+| [[REST API Design]] / [[OpenAPI]] | networking | resources, problem+json, cursors, Range / a machine-readable API contract | GitHub's REST API |
+| [[Server-Side Rendering]] / [[Session Cookies and CSRF]] | web | HTML built on the server, no JS / logged-in browsers and forged requests | classic web apps |
+| [[JSON Schema]] | config | validate structure of JSON/YAML (Helm values) | CRD schemas |
+| [[Prometheus Alerting]] | observability | PromQL rules → Alertmanager | kube-prometheus-stack |
+| [[Backup and Restore]] | operations | RPO/RTO, consistent copies of a live lake | Velero, for buckets |
+| [[Change Data Capture]] | data | stream of row changes from a DB | Debezium, Delta CDF |
 | [[Property-Based Testing]] / [[Golden File Testing]] | practice | random inputs vs a property / compare against a frozen file | Hypothesis / snapshot tests |
 
 ## Learning path (prerequisites first)
@@ -90,7 +96,9 @@ After the learning path, these fill in the details the core notes gloss over:
 - **Shipping it**: [[Conventional Commits]] · [[Software Supply Chain Security]] · [[Distroless Images]]
 - **Scaling it**: [[Merge Queue]] (hot-branch merges, v0.2) · [[Hive Partitioning]] (huge flat directories)
 - **Running it locally**: [[S3-Compatible Storage]] (RustFS, Azurite) · [[marimo]] (the demo notebook)
-- **More table formats**: [[Apache Hudi]]
+- **More table formats**: [[Apache Hudi]] · [[Change Data Capture]]
+- **The HTTP surface**: [[REST API Design]] · [[OpenAPI]] · [[Server-Side Rendering]] · [[Session Cookies and CSRF]]
+- **Operating it**: [[JSON Schema]] (Helm values) · [[Prometheus Alerting]] · [[Backup and Restore]]
 
 ## ledge-rs itself
 - [[ledge-rs]]: the project note (status, roadmap, dev loop)

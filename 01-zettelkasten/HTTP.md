@@ -43,6 +43,7 @@ curl -H 'Host: app.example.com' http://<lb-ip>/   # test Ingress routing before 
 ```
 
 ## Related
+- [[REST API Design]] · [[OpenAPI]] · [[Session Cookies and CSRF]]
 - [[TLS]]
 - [[Load Balancer]]
 - [[Ingress]]

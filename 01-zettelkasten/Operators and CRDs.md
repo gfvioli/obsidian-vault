@@ -28,6 +28,7 @@ created: 2026-12-15
 - CloudNativePG, Strimzi (Kafka), External Secrets
 
 ## Related
+- [[Prometheus Alerting]]: ServiceMonitor and PrometheusRule are CRDs
 - [[Kubernetes Architecture]]
 - [[Reconciliation Loop]]
 

@@ -33,6 +33,7 @@ A periodically updated awareness list of the most critical web app security risk
 - [[WAF]] mitigates parts of #3, #10; scanning in [[CI-CD]] covers #6, #8; [[Secrets Management]] covers #2/#5.
 
 ## Related
+- [[Session Cookies and CSRF]] · [[Server-Side Rendering]] (escape by default)
 - [[WAF]]
 
 ## References

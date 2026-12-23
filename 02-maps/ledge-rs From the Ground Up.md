@@ -128,7 +128,7 @@ Then the security story, in [[ledge-rs Security Model]]:
 - **What may you do?** Four roles (reader, writer, maintainer, admin), like [[Kubernetes RBAC]]. `main` is protected: merges only, by maintainers.
 - **The catch:** anyone with raw bucket access bypasses ledge. So only ledge's identity may touch the bucket, and ledge makes its own records trustworthy: [[Digital Signature|signed commits]] (forgeries are detectable) and a MAC-chained [[Hash Chain|audit log]] (who moved which branch).
 
-*Going deeper:* [[Rate Limiting]], [[Password Hashing]], [[Immutable Storage]], [[Presigned URL]].
+*Going deeper:* [[Rate Limiting]], [[Password Hashing]], [[Immutable Storage]], [[Presigned URL]], [[REST API Design]] and [[OpenAPI]] (the HTTP API), [[Server-Side Rendering]] and [[Session Cookies and CSRF]] (the web UI), [[Prometheus Alerting]] and [[Backup and Restore]] (operating it), [[JSON Schema]] (the Helm chart).
 
 **Check yourself:** Content-addressing already detects *changed* commits; what attack do signatures stop that hashes can't? Why does an unreadable repo return 404 instead of 403?
 

@@ -26,6 +26,9 @@ created: 2026-12-15
 - [[btop]]: local machine monitoring
 - [[Agent Observability and Evals]]: tracing and evaluating AI agents
 
+## Agent additions (2026-12-22)
+- [[Prometheus Alerting]]: rules, `for`, PrometheusRule/ServiceMonitor, symptom and staleness alerts (touches your open question on alerting philosophy)
+
 ## Open questions
 - [ ] SLI / SLO / error budgets: write a note
 - [ ] Alerting philosophy: alert on symptoms, not causes

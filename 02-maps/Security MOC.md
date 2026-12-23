@@ -54,6 +54,7 @@ created: 2026-12-15
 - Protecting a service: [[Rate Limiting]] · [[Password Hashing]] (Argon2id)
 - Supply chain: [[Software Supply Chain Security]] (SBOM, SLSA provenance, trusted publishing)
 - Storage that even admins can't erase: [[Immutable Storage]]
+- Web apps: [[Session Cookies and CSRF]] · recovery: [[Backup and Restore]]
 
 ## References
 - [OWASP](https://owasp.org/)

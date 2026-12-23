@@ -42,6 +42,7 @@ Common combo: Helm for 3rd-party charts, Kustomize for own apps, both rendered b
 - Templating YAML with whitespace-sensitive Go templates is error-prone. Use `helm lint` and `nindent`.
 
 ## Related
+- [[JSON Schema]]: `values.schema.json` validates values on install
 - [[Kustomize]]
 - [[ArgoCD Application]]
 

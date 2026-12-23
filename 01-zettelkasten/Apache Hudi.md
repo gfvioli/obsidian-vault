@@ -43,6 +43,7 @@ These terms are now used industry-wide: Iceberg and Delta deletion vectors are M
 For [[ledge-rs]], all three are just files under paths; ledge versions *across* tables, the formats version *within* one.
 
 ## Related
+- [[Change Data Capture]]
 - [[Delta Lake]]
 - [[Apache Iceberg]]
 - [[Lakehouse]]

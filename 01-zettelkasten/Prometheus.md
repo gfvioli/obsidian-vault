@@ -39,6 +39,7 @@ up == 0                                                                    # tar
 - Long-term/HA storage: Thanos, Mimir, VictoriaMetrics.
 
 ## Related
+- [[Prometheus Alerting]]: rules, Alertmanager, Operator CRDs
 - [[Grafana]]
 - [[Observability]]
 

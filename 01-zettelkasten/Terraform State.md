@@ -33,6 +33,7 @@ terraform plan -refresh-only                 # detect drift
 ```
 
 ## Related
+- [[Backup and Restore]]
 - [[Object Storage]]: backends (S3, azurerm, gcs)
 - [[Reconciliation Loop]]
 - [[Secrets Management]]

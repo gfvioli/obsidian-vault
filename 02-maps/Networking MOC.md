@@ -41,6 +41,10 @@ created: 2026-12-15
 - [[Network Policy]]
 - [[Service Mesh]]
 
+## Agent additions (2026-12-22)
+- APIs over HTTP: [[REST API Design]] (problem+json, cursor pagination, Range requests) · [[OpenAPI]]
+- Web apps: [[Server-Side Rendering]] · [[Session Cookies and CSRF]]
+
 ## Debugging toolbox
 `dig`, `curl -v`, `ss -tulpn`, `tcpdump`, `traceroute`/`mtr`, `nc`, `openssl s_client`
 
