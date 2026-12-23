@@ -37,7 +37,7 @@ import ledgers
 - **abi3 / stable ABI**: building against Python's limited API produces one wheel that works on CPython 3.10, 3.11, 3.12… instead of one wheel per version[^abi3]. ledge-rs uses `abi3-py310`.
 - **Mixed layout**: `python-source = "python"` lets you add pure-Python modules (ledge-rs's `ledgers.fs` [[fsspec]] filesystem) next to the compiled one (`ledgers._ledgers`).
 - **Zero-copy data out**: ledge-rs row diffs implement the [[Apache Arrow]] PyCapsule interface, so `polars.DataFrame(d.added)` or `pyarrow.table(d.added)` takes the data without copying through Python objects.
-- **Async/GIL**: long Rust calls should release the GIL so other Python threads keep running.
+- **Async/GIL**: ledge-rs runs each call on an internal Tokio runtime and releases the GIL while waiting (`py.detach(|| runtime().block_on(fut))`), so other Python threads keep running ([[Rust Async and Tokio]]).
 
 ## Example
 ```bash

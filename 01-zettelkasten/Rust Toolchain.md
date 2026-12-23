@@ -45,6 +45,7 @@ cargo binstall --force <tool>
 - [[Polars]] (Rust core; I contribute there)
 - [[PyO3]]: Rust → Python wheels (maturin)
 - [[ledge-rs]]: my Rust workspace (cargo, clippy, cargo-deny)
+- Language concepts: [[Rust Traits]] · [[Rust Async and Tokio]] · [[Cargo Features]]
 - [[Dotfiles]]
 
 ## References

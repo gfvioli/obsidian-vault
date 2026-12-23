@@ -63,6 +63,8 @@ lakeFS keeps the same metadata in a key-value database (PostgreSQL, DynamoDB…)
 
 ## Related
 - [[Compare-and-Swap]]
+- [[Consistency Models]]: conditional writes assume one agreed current version
+- [[object_store]]: `PutMode::Create` / `PutMode::Update`
 - [[Object Storage]]
 - [[HTTP]]
 - [[Delta Lake]]: its transaction log needs put-if-absent too

@@ -74,6 +74,8 @@ helm install ledge deploy/helm/ledge               # see docs/deploying.md
 - [[ledge-rs Security Model]]
 - [[ledge-rs Storage Layout]]
 - [[Kubernetes]]
+- [[Rust Traits]]: the `Repo` trait · [[Cargo Features]]: lean builds · [[object_store]]: the storage layer
+- [[Apache DataFusion]] and [[Row-Level Diff]]
 - [[LakeFS]]: lakeFS keeps metadata in a KV database; ledge-rs keeps it in the bucket
 
 ## References

@@ -32,7 +32,7 @@ Everything a ledge-rs repository knows lives **as plain objects under one bucket
 | `_ledge/staging/<token>/<h(path)>` | one uncommitted change per path | overwrite | private to one token |
 | `data/<xx>/<ulid>` | the file bytes | write once at a unique key | no |
 
-**Only branch refs are mutable and shared.** Everything else is immutable ([[Content-Addressable Storage|content-addressed]] or uniquely keyed) and safe to cache forever, or private to one staging token. `<xx>` is a 2-hex-digit shard (for commits: the id's first byte), which spreads keys over 256 prefixes (S3 scales request rates per prefix; a commit-id prefix lookup lists ~1/256 of commits).
+**Only branch refs are mutable and shared.** Everything else is immutable ([[Content-Addressable Storage|content-addressed]] or uniquely keyed) and safe to cache forever, or private to one staging token. `<xx>` is a 2-hex-digit shard (commits: the id's first byte; data: the first byte of BLAKE3 of the ULID), which spreads keys over 256 prefixes (S3 scales request rates per prefix; a commit-id prefix lookup lists ~1/256 of commits).
 
 ## The objects, from the bottom up
 - **Entry** (what a path points at): physical `address`, `size`, BLAKE3 `checksum`, `content_type`, `mtime`, user `metadata`.
@@ -87,6 +87,8 @@ Note the merge commit's parents: `[main's old head, run-42's head]`, and `genera
 ## Related
 - [[ledge-rs Write and Commit Protocol]]: how these objects get written safely
 - [[Object Storage]]
+- [[Canonical Serialization]] and [[Golden File Testing]]: how format v1 stays frozen
+- [[Unique Identifiers]]: ULIDs for data and staging tokens
 - [[Mark-and-Sweep Garbage Collection]]: what can be deleted, and when
 
 ## References

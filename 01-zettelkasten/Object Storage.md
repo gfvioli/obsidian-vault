@@ -64,6 +64,7 @@ pl.scan_parquet("gs://bucket/orders/*.parquet")
 - [[AWS vs Azure vs GCP]]
 - [[Conditional Writes]]
 - [[Content-Addressable Storage]]
+- [[Consistency Models]] · [[Multipart Upload]] · [[Presigned URL]] · [[Immutable Storage]] · [[object_store]]
 - [[Delta Lake]]
 
 ## References

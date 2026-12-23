@@ -63,7 +63,9 @@ DataOps = DevOps practices ([[CI-CD]], [[Infrastructure as Code]], [[Observabili
 ## Agent additions (2026-12-22)
 - Data versioning deep dive: [[ledge-rs MOC]] (guide: [[ledge-rs From the Ground Up]]), covering [[Data Version Control]], [[Write-Audit-Publish]], [[Prolly Tree]], [[Conditional Writes]]
 - My project: [[ledge-rs]]: Git-style version control for data lakes, in Rust
-- Python I/O: [[fsspec]] · Rust ↔ Python: [[PyO3]]
+- Python I/O: [[fsspec]] · Rust ↔ Python: [[PyO3]] · Rust I/O: [[object_store]]
+- Table formats & engines: [[Apache Iceberg]] · [[DuckDB]] · [[Apache DataFusion]]
+- Reviewing data changes: [[Row-Level Diff]]
 
 ## References
 - [Fundamentals of Data Engineering (Reis & Housley)](https://www.oreilly.com/library/view/fundamentals-of-data/9781098108298/)

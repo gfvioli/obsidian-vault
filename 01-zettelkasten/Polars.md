@@ -66,6 +66,7 @@ df = lf.collect()      # execute (engine="streaming" for big data)
 - `collect()` too early loses optimizations. Keep it lazy until the end.
 
 ## Related
+- [[DuckDB]] and [[Apache DataFusion]]: other Arrow-native engines
 - [[Apache Arrow]]
 - [[Delta Lake]]
 - [[Dagster]]

@@ -50,6 +50,8 @@ jobs:
 - Test locally with `act`.
 
 ## Related
+- [[Conventional Commits]]: release-please runs as an Action
+- [[Software Supply Chain Security]]: attestations and trusted publishing from Actions
 - [[CI-CD]]
 - [[Container Image]]
 - [[Secrets Management]]

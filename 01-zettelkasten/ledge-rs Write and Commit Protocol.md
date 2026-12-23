@@ -65,6 +65,8 @@ repo.merge("run-42", "main")
 ## Related
 - [[ledge-rs Storage Layout]]
 - [[Compare-and-Swap]]
+- [[Consistency Models]]: the validate step relies on strongly consistent LIST
+- [[Property-Based Testing]]: how the lost-write bug was found
 - [[Git Data Model]]: Git's index ≈ ledge's staging token
 - [[Reconciliation Loop]]: the same read → compute → conditional write → retry rhythm
 

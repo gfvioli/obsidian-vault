@@ -51,6 +51,9 @@ created: 2026-12-15
 - Identity: [[OIDC]] (ID tokens, JWKS, audience)
 - Integrity & provenance: [[Cryptographic Hash Function]] → [[Digital Signature]] (Ed25519) · [[Hash Chain]] (MACs, tamper-evident logs)
 - A worked example of all of it: [[ledge-rs Security Model]]
+- Protecting a service: [[Rate Limiting]] · [[Password Hashing]] (Argon2id)
+- Supply chain: [[Software Supply Chain Security]] (SBOM, SLSA provenance, trusted publishing)
+- Storage that even admins can't erase: [[Immutable Storage]]
 
 ## References
 - [OWASP](https://owasp.org/)

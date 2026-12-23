@@ -44,6 +44,9 @@ The three hyperscalers (AWS, Azure, Google Cloud) offer *roughly* the same build
 - Microsoft: [Azure for AWS professionals](https://learn.microsoft.com/en-us/azure/architecture/aws-professional/)
 - AWS doesn't publish an equivalent; use the two above from the AWS column's perspective.
 
+## Agent additions (2026-12-22)
+- Object storage mechanics: [[Consistency Models]] · [[Conditional Writes]] · [[Multipart Upload]] · [[Presigned URL]] · [[Immutable Storage]]
+
 ## Open questions
 - [ ] Egress pricing differences between the three: write a note
 - [ ] Landing zones: AWS Control Tower vs Azure Landing Zones vs Google Cloud Foundation Fabric

@@ -62,6 +62,7 @@ Four fixed, ordered roles (ADR 0008)[^rbac].
 - [[Cloud IAM]]
 - [[Zero Trust]]
 - [[Secrets Management]]: signing key and integrity secret live outside the bucket
+- [[Rate Limiting]] · [[Password Hashing]] · [[Immutable Storage]] · [[Software Supply Chain Security]]
 
 ## References
 [^protect]: ledge-rs, [design 0004: Protecting the storage](https://github.com/guarapiche-labs/ledge-rs/blob/main/docs/design/0004-storage-protection.md) (Dec 2026).

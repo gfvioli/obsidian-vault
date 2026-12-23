@@ -42,6 +42,10 @@ dev push → GitHub Actions (test, build, scan, push image)
 - [[LakeFS]]: GitOps-style branching for data
 - [[Databricks]] Asset Bundles: CI/CD for Databricks jobs
 
+## Agent additions (2026-12-22)
+- Release automation: [[Conventional Commits]] (+ release-please, SemVer)
+- Verifying what you ship: [[Software Supply Chain Security]]
+
 ## Open questions
 - [ ] Argo Rollouts for canary deployments?
 - [ ] Image Updater vs CI committing the tag?

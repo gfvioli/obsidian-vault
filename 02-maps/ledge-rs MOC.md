@@ -47,6 +47,19 @@ Everything needed to understand [[ledge-rs]] (Git-style version control for data
 | [[Clean-Room Design]] | legal | reimplement from docs, never from code | — |
 | [[Open Source Licensing]] | legal | permissive vs copyleft vs source-available; DCO vs CLA | — |
 | [[Architecture Decision Record]] | practice | one decision, its context, frozen | — |
+| [[Consistency Models]] | distributed systems | what a read may return after a write | DNS = eventual |
+| [[Exponential Backoff and Jitter]] | distributed systems | retry slower and at random times | controller requeue |
+| [[Canonical Serialization]] | CS | same value → same bytes (needed to hash/sign) | — |
+| [[Unique Identifiers]] | CS | UUID, ULID, content hashes | — |
+| [[Multipart Upload]] / [[Presigned URL]] | cloud | big uploads in parts / temporary signed access | S3 console uploads, SAS tokens |
+| [[Immutable Storage]] | cloud / security | WORM: S3 Object Lock, Azure immutability | backup vaults |
+| [[object_store]] | tooling | one Rust API over S3/Azure/GCS/local | fsspec, for Rust |
+| [[Row-Level Diff]] | data | which rows changed between versions | `git diff`, for tables |
+| [[Apache Iceberg]] / [[DuckDB]] / [[Apache DataFusion]] | data | table format / embedded OLAP / Rust SQL engine | [[Delta Lake]] / SQLite / [[Polars]] |
+| [[Rate Limiting]] / [[Password Hashing]] | security | 429 + token buckets / Argon2id | API gateway limits |
+| [[Software Supply Chain Security]] / [[Conventional Commits]] | practice | SBOM, provenance, trusted publishing / release automation | image digests, changelogs |
+| [[Rust Traits]] / [[Rust Async and Tokio]] / [[Cargo Features]] | Rust | interfaces / async I/O / compile-time switches | Python Protocols / asyncio / extras |
+| [[Property-Based Testing]] / [[Golden File Testing]] | practice | random inputs vs a property / compare against a frozen file | Hypothesis / snapshot tests |
 
 ## Learning path (prerequisites first)
 1. **The problem**: [[Object Storage]] → [[Lakehouse]] → [[Parquet]]
@@ -59,6 +72,16 @@ Everything needed to understand [[ledge-rs]] (Git-style version control for data
 8. **Serving it safely**: [[ledge-rs Architecture]] → [[OIDC]] → [[Kubernetes RBAC]] → [[Digital Signature]] → [[Hash Chain]] → [[ledge-rs Security Model]]
 9. **Using it from code**: [[PyO3]] → [[fsspec]] → [[Apache Arrow]]
 10. **Why the project looks like this**: [[Open Source Licensing]] → [[Clean-Room Design]] → [[Architecture Decision Record]]
+
+## Going deeper (second pass)
+After the learning path, these fill in the details the core notes gloss over:
+- **Storage mechanics**: [[Consistency Models]] (why LIST must be strong) · [[Multipart Upload]] · [[Presigned URL]] · [[Immutable Storage]] · [[object_store]]
+- **Correctness under concurrency**: [[Exponential Backoff and Jitter]] · [[Canonical Serialization]] · [[Unique Identifiers]]
+- **Testing it**: [[Property-Based Testing]] · [[Golden File Testing]]
+- **Serving it**: [[Rate Limiting]] · [[Password Hashing]]
+- **Data around it**: [[Row-Level Diff]] · [[Apache DataFusion]] · [[DuckDB]] · [[Apache Iceberg]]
+- **Reading the Rust code**: [[Rust Traits]] · [[Rust Async and Tokio]] · [[Cargo Features]] · [[Rust Toolchain]]
+- **Shipping it**: [[Conventional Commits]] · [[Software Supply Chain Security]]
 
 ## ledge-rs itself
 - [[ledge-rs]]: the project note (status, roadmap, dev loop)

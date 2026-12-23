@@ -43,6 +43,8 @@ Read [[Git Data Model]]. The key ideas:
 
 Then [[Three-Way Merge]]: to combine two branches, compare each side with their **merge base** (last common ancestor). Changed on one side → take it. Changed the same way on both → fine. Changed differently → **conflict**.
 
+*Going deeper:* [[Unique Identifiers]] (commit ids vs random ids).
+
 **Check yourself:** Why does a merge need *three* versions, not two? What does `main~2` mean? Why is "moving a branch" the only dangerous operation?
 
 ## Chapter 2: Version control for data
@@ -57,6 +59,8 @@ Consumers only read `main`. A merge makes all of run 42's files appear **at once
 
 ledge-rs reimplements the ideas of [[LakeFS]], from its public docs only (why: Chapter 9).
 
+*Going deeper:* [[Apache Iceberg]] and [[Delta Lake]] (table formats that sit *inside* a ledge repo), [[Row-Level Diff]] (the "audit" step).
+
 **Check yourself:** What does zero-copy branching require of data files? (Hint: they must never change in place.) Why is a merge "publishing"?
 
 ## Chapter 3: Naming things by their content
@@ -66,6 +70,8 @@ Three ideas that build on each other:
 3. **[[Merkle Tree]]**: a tree where each parent contains its children's hashes. The root hash fingerprints *everything*. Two snapshots with equal roots are equal; diffing skips every subtree whose hash matches; a change only rewrites the path from the leaf to the root.
 
 In ledge-rs, commits and tree nodes are content-addressed (`_ledge/commits/…/<blake3>`). File bytes go to a unique, write-once key instead (`data/<xx>/<ulid>`).
+
+*Going deeper:* [[Canonical Serialization]] (why "the same value" must mean "the same bytes").
 
 **Check yourself:** If a commit id is the hash of the commit, and the commit contains its parent's id, what happens to the id of every later commit if someone edits an old one?
 
@@ -80,6 +86,8 @@ Each commit needs a map `path → entry` (where the bytes are, size, checksum…
 Most systems keep "where does `main` point?" in a database with transactions. ledge-rs keeps it **in the bucket**, so there's nothing else to run. That needs one primitive:
 - **[[Compare-and-Swap]]**: "set `main` to `c3` **only if** it's still `c2`". If two merges race, one wins; the other is told, re-reads, recomputes, retries (optimistic concurrency). Same as Kubernetes' `resourceVersion` → `409 Conflict`.
 - **[[Conditional Writes]]**: object stores offer exactly this over HTTP. `If-None-Match: *` = create only if absent. `If-Match: <etag>` = replace only if unchanged. S3, Azure and GCS all support it.
+
+*Going deeper:* [[Consistency Models]] (the guarantee all of this rests on), [[Exponential Backoff and Jitter]] (how losers retry), [[object_store]] (the Rust API for it).
 
 **Check yourself:** What is the "lost update" problem? What's the ABA problem, and how does a `seq` counter in each branch state prevent it?
 
@@ -103,6 +111,8 @@ Then follow run 42 through [[ledge-rs Write and Commit Protocol]]:
 
 If run 42 dies at step 2, `main` never changed. That's the whole promise.
 
+*Going deeper:* [[Multipart Upload]] (big files), [[Property-Based Testing]] (how the lost-write bug was found), [[Golden File Testing]] (how the format stays frozen).
+
 **Check yourself:** Why does a `put` re-read the branch *after* writing its staging record? Why does a commit "rebase" instead of failing when it loses the CAS race?
 
 ## Chapter 7: Cleaning up
@@ -118,6 +128,8 @@ Then the security story, in [[ledge-rs Security Model]]:
 - **What may you do?** Four roles (reader, writer, maintainer, admin), like [[Kubernetes RBAC]]. `main` is protected: merges only, by maintainers.
 - **The catch:** anyone with raw bucket access bypasses ledge. So only ledge's identity may touch the bucket, and ledge makes its own records trustworthy: [[Digital Signature|signed commits]] (forgeries are detectable) and a MAC-chained [[Hash Chain|audit log]] (who moved which branch).
 
+*Going deeper:* [[Rate Limiting]], [[Password Hashing]], [[Immutable Storage]], [[Presigned URL]].
+
 **Check yourself:** Content-addressing already detects *changed* commits; what attack do signatures stop that hashes can't? Why does an unreadable repo return 404 instead of 403?
 
 ## Chapter 9: Using it from code
@@ -125,12 +137,16 @@ Then the security story, in [[ledge-rs Security Model]]:
 - **`ledge://` paths**: an [[fsspec]] filesystem, so `pd.read_parquet("ledge://silver/main~1/customers.parquet")` reads yesterday's version.
 - **Row diffs**: tables are read into [[Apache Arrow]] and compared row by row: "which customers were added or removed by run 42?"
 
+*Going deeper:* [[Rust Traits]], [[Rust Async and Tokio]], [[Cargo Features]] (to read the Rust code), [[Apache DataFusion]] and [[DuckDB]] (SQL over versioned files).
+
 **Check yourself:** Why is reading "a branch" through `ledge://` pinned to one commit while a file is open?
 
 ## Chapter 10: Why the project looks the way it does
 - [[Open Source Licensing]]: lakeFS moved from Apache-2.0 to the source-available BSL; ledge-rs is `MIT OR Apache-2.0` with a never-relicense pledge and a DCO (not a CLA), so nobody can do the same to it.
 - [[Clean-Room Design]]: ledge-rs is written from lakeFS's *public prose docs* only, never its code, and since it's mostly written by AI agents, a tool-enforced "wall" keeps lakeFS source out of every agent's context.
 - [[Architecture Decision Record|ADRs and design notes]]: every important choice is written down with its context, alternatives and evidence. Most numbers in this guide come from measured experiments in `docs/verification/`.
+
+- *Going deeper:* [[Conventional Commits]] and [[Software Supply Chain Security]] (how releases are cut and verified).
 
 ## Graduation
 You're ready for the real thing. In order:

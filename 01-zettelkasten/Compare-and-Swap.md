@@ -60,6 +60,7 @@ vs **pessimistic** locking (take a lock first). Locks need lease expiry and cloc
 
 ## Related
 - [[Conditional Writes]]: CAS over HTTP on object storage
+- [[Exponential Backoff and Jitter]]: how to retry after losing
 - [[Reconciliation Loop]]: controllers retry on 409 the same way
 - [[ledge-rs Write and Commit Protocol]]
 
