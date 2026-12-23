@@ -2,8 +2,8 @@ Notes and other content in this repository: Copyright (c) 2022-2026 Gian Violi
 Licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0).
 https://creativecommons.org/licenses/by-nc-sa/4.0/
 
-Exception: the agent skill in skills/second-brain-notes/ (instructions and scripts) is licensed
-under the MIT License; see skills/second-brain-notes/LICENSE.
+The agent skill that maintains this vault is not part of this repository; it lives in
+https://github.com/gfvioli/agent-skills under the MIT License.
 
 Quoted material and facts from third-party documentation remain the property of their
 respective owners and are cited in each note's References section.

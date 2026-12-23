@@ -53,19 +53,19 @@ created: 2026-12-15
 ## Syncing between devices (git, main only)
 The vault is the GitHub repo `gfvioli/obsidian-vault`, with one branch (`main`) on every device. Run the sync script when you **start** and **finish** a session:
 ```bash
-~/obsidian_vault/skills/second-brain-notes/scripts/sync.sh            # auto message: "vault sync: <host> <date>"
-~/obsidian_vault/skills/second-brain-notes/scripts/sync.sh "add k8s notes"
+vsync                       # auto message: "vault sync: <host> <date>"
+vsync "add k8s notes"
 ```
-It scans for secrets (gitleaks), commits everything, pulls with rebase, scans again, and pushes. If a secret is found or there's a conflict it stops and pushes nothing. `vsync --status` previews what would be committed (with the scan); `vsync --pull` only pulls. Agents (pi) pull before working, then review the changes for private information and **ask me before committing**. Tip: `alias vsync=~/obsidian_vault/skills/second-brain-notes/scripts/sync.sh`.
+It scans for secrets (gitleaks), commits everything, pulls with rebase, scans again, and pushes. If a secret is found or there's a conflict it stops and pushes nothing. `vsync --status` previews what would be committed (with the scan); `vsync --pull` only pulls. Agents (pi) pull before working, then review the changes for private information and **ask me before committing**. `vsync` is an alias: `alias vsync=~/code/mine/agent-skills/skills/second-brain-notes/scripts/sync.sh`.
 
 ## Agent skill
-`skills/second-brain-notes/` is an [Agent Skill](https://agentskills.io/specification) with the agent-facing version of these rules, plus scripts:
+`second-brain-notes` is an [Agent Skill](https://agentskills.io/specification) with the agent-facing version of these rules, plus scripts. It lives in my skills repo, not in the vault: `~/code/mine/agent-skills/skills/second-brain-notes` ([gfvioli/agent-skills](https://github.com/gfvioli/agent-skills)).
 - `scripts/check_vault.py`: broken links, orphans, YAML, footnotes, missing References/Up
 - `scripts/check_urls.sh`: dead or redirected external links
 - `scripts/normalize_frontmatter.sh`: apply obsidian.nvim frontmatter formatting safely
 - `scripts/sync.sh`: commit + pull + push (see above)
 
-It's symlinked into pi (`~/.pi/agent/skills/second-brain-notes`), so pi loads it automatically (or force it with `/skill:second-brain-notes`). Edit it here; the symlink picks up changes (`/reload` in a running session).
+The repo is installed in pi as a local package (`pi install ~/code/mine/agent-skills`), so pi offers the skill automatically (or force it with `/skill:second-brain-notes`). Edit it in the skills repo; `/reload` in a running session picks up changes. The scripts find the vault through `$OBSIDIAN_VAULT_PATH` (default `~/obsidian_vault`).
 
 ## Neovim (obsidian.nvim)
 - `<leader>zn` new note → `00-inbox/` (Zettel template, filename = title)

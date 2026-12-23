@@ -23,7 +23,6 @@ My personal knowledge base: a [Zettelkasten](https://zettelkasten.de/introductio
 | `04-daily/` | daily notes |
 | `05-projects/` | active projects |
 | `templates/` | Zettel, MOC, Source, Daily |
-| `skills/` | agent skill for working on this vault |
 
 ## Daily workflow
 ```bash
@@ -40,13 +39,14 @@ Note maturity lives in the `status` property: `seedling` (raw or AI-drafted) →
 mise use -g gitleaks                     # required by vsync's secret scan (or brew/apt install gitleaks)
 git clone https://github.com/gfvioli/obsidian-vault.git ~/obsidian_vault
 echo 'export OBSIDIAN_VAULT_PATH=~/obsidian_vault' >> ~/.profile
-echo 'alias vsync="$HOME/obsidian_vault/skills/second-brain-notes/scripts/sync.sh"' >> ~/.zshrc
-ln -s ~/obsidian_vault/skills/second-brain-notes ~/.pi/agent/skills/second-brain-notes   # for pi
+git clone https://github.com/gfvioli/agent-skills.git ~/code/mine/agent-skills   # the agent skill + scripts
+echo 'alias vsync="$HOME/code/mine/agent-skills/skills/second-brain-notes/scripts/sync.sh"' >> ~/.zshrc
+pi install ~/code/mine/agent-skills                                                # for pi
 ```
 Open the folder as a vault in Obsidian. Obsidian Sync is intentionally disabled: git is the only sync mechanism (single `main` branch).
 
 ## For agents
-The [`second-brain-notes`](skills/second-brain-notes/SKILL.md) skill ([Agent Skills](https://agentskills.io/specification) format) holds the rules: pull before working, **privacy review + my approval before every commit**, one concept per note, every note linked and cited, verify facts instead of recalling them. It ships helper scripts:
+The [`second-brain-notes`](https://github.com/gfvioli/agent-skills/blob/main/skills/second-brain-notes/SKILL.md) skill ([Agent Skills](https://agentskills.io/specification) format, kept in the separate [agent-skills](https://github.com/gfvioli/agent-skills) repo) holds the rules: pull before working, **privacy review + my approval before every commit**, one concept per note, every note linked and cited, verify facts instead of recalling them. It ships helper scripts:
 - `sync.sh`: commit + pull + push
 - `check_vault.py`: link, orphan, frontmatter and footnote checks
 - `check_urls.sh`: dead links
@@ -56,5 +56,5 @@ Agents can also use the vault read-only as a knowledge base: search it, answer w
 
 ## License
 - Notes and content: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): share and adapt with attribution, non-commercially, under the same license. See [LICENSE](LICENSE).
-- The agent skill (`skills/second-brain-notes/`, instructions + scripts): [MIT](skills/second-brain-notes/LICENSE).
+- The agent skill lives in [gfvioli/agent-skills](https://github.com/gfvioli/agent-skills) (MIT).
 - Third-party facts and short quotes are cited to their sources in each note's References section.
