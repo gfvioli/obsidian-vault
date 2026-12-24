@@ -69,7 +69,7 @@ DataOps = DevOps practices ([[CI-CD]], [[Infrastructure as Code]], [[Observabili
 - More formats & layout: [[Apache Hudi]] · [[Hive Partitioning]]
 - Notebooks: [[marimo]]
 - Incremental processing: [[Change Data Capture]]
-- Your open questions: [[dbt]] (where it fits next to Dagster) · [[Data Contracts and Data Quality]]
+- Your open questions: [[dbt]] (where it fits next to Dagster) · [[Data Contracts and Data Quality]] · [[Delta Lake vs Apache Iceberg]] (where the industry is heading)
 - Inside the formats: [[Delta Lake Transaction Log]] · [[Arrow C Data Interface]] (zero-copy between Polars, pyarrow, DuckDB)
 
 ## References

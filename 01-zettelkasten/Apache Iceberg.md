@@ -45,6 +45,7 @@ ledge-rs versions *files under paths*, so an Iceberg table inside a ledge repo i
 - Small-file and snapshot buildup need maintenance (expire snapshots, rewrite data files).
 
 ## Related
+- [[Delta Lake vs Apache Iceberg]]
 - [[Delta Lake]]
 - [[Lakehouse]]
 - [[Data Version Control]]: Nessie adds Git-like commits across Iceberg tables

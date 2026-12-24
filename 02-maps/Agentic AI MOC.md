@@ -82,6 +82,7 @@ Start with [[Agentic AI Stack]] (the layered mental model), then use the table b
 
 ## Agent additions (2026-12-23)
 - [[agent-skills]]: my skills repo, installed in pi as a package; how I manage skills is in [[Agent Skills]]
+- Your open questions: single vs multi-agent rules of thumb in [[Multi-Agent Systems]] (new section) · [[Agent Evals in CI]] · MCP vs Skill vs CLI is covered in [[MCP]] and [[Agent Skills]]
 
 ## Open questions
 - [ ] When is a multi-agent system actually better than one agent with good tools?

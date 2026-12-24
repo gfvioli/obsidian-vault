@@ -32,6 +32,7 @@ Unit tests for non-deterministic systems:
 - Examples: ADK `adk eval`, Foundry evaluations + agent optimizer, [[Agent Skills]] `EVAL.yaml` in adk-recipes plugins
 
 ## Related
+- [[Agent Evals in CI]]: a practical recipe (pass@k vs pass^k, regression suites)
 - [[Observability]]
 - [[Agent Security]]
 

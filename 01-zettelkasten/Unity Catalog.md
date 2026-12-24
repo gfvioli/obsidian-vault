@@ -34,6 +34,7 @@ SQL warehouses (via `databricks-sql-connector`), or credential vending for direc
 Manage catalogs, schemas and grants with [[Terraform]] (`databricks` provider) instead of clicking.
 
 ## Related
+- [[Delta Lake vs Apache Iceberg]]: Unity Catalog's Iceberg REST API
 - [[Ontology]]: business concepts on top of the catalog
 - [[Databricks]]
 - [[Delta Lake]]
