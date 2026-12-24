@@ -48,6 +48,7 @@ dev push → GitHub Actions (test, build, scan, push image)
 - Busy branches: [[Merge Queue]]
 - Local guardrails: [[Git Hooks]] (and why CI must repeat them)
 - Pipeline security: [[Image Scanning and Signing]] · measuring delivery: [[DORA Metrics]]
+- Your *to write* / open questions: [[Deployment Strategies]] · [[Argo Rollouts]] · [[GitOps Image Promotion]] (Image Updater vs CI committing the tag)
 
 ## Open questions
 - [ ] Argo Rollouts for canary deployments?

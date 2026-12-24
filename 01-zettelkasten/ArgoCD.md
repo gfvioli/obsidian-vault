@@ -52,6 +52,7 @@ argocd app list; argocd app sync myapp; argocd app diff myapp
 - Argo family: Argo **Rollouts** (canary/blue-green), Argo **Workflows**, Argo **Events**, Argo CD **Image Updater**.
 
 ## Related
+- [[Argo Rollouts]] · [[GitOps Image Promotion]]
 - [[Flux CD]]: the alternative
 - [[Helm]]
 - [[Kustomize]]

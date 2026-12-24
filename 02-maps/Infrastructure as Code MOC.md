@@ -35,6 +35,10 @@ created: 2026-12-15
 | Question | *What exists?* (VPCs, VMs, clusters) | *What runs on it?* (packages, files) |
 | Tool | [[Terraform]] | [[Ansible]] |
 
+## Agent additions (2026-12-23)
+- Your *to write* items: [[Crossplane]] (IaC via Kubernetes controllers) · [[Pulumi]] (IaC in Python/TS/Go)
+- Org-level foundations: [[Landing Zones]]
+
 ## References
 - [Terraform docs](https://developer.hashicorp.com/terraform/docs)
 - [OpenTofu](https://opentofu.org/)

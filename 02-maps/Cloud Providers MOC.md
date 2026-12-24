@@ -50,6 +50,7 @@ The three hyperscalers (AWS, Azure, Google Cloud) offer *roughly* the same build
 - Recovery: [[Backup and Restore]] (RPO/RTO, versioning, replication)
 - Locking down data: [[Bucket Policies]] · [[Envelope Encryption]]
 - Your open question on egress: [[Cloud Egress Costs]]
+- Your open question on landing zones: [[Landing Zones]] (Control Tower vs Azure Landing Zones vs Cloud Foundation Fabric)
 
 ## Open questions
 - [ ] Egress pricing differences between the three: write a note

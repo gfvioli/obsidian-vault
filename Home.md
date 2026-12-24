@@ -34,6 +34,7 @@ Entry point of the second brain. Pin this note (bookmark it) and start every ses
 - [[ADK Experiments]]: my Google ADK agents
 - [[dagster-delta]]: Dagster IO managers for Delta Lake / Unity Catalog
 - [[ledge-rs]]: Git-style version control for data lakes, in Rust (clean-room lakeFS reinterpretation)
+- [[agent-skills]]: my Agent Skills repo (incl. the skill that maintains this vault)
 
 ## Sources
 - [[DevOps Toolbox (YouTube)]]: Omer's channel & trainings

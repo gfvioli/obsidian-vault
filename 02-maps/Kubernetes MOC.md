@@ -52,6 +52,8 @@ created: 2026-12-15
 - Zero-downtime basics: [[Kubernetes Probes]] · [[Graceful Shutdown]]
 - Workloads you had as *to write*: [[StatefulSet]] · [[DaemonSet]] · [[Job and CronJob]]
 - Pod hardening: [[Pod Security Standards]]
+- Your open questions: [[Resource Requests and Limits]] (QoS classes, eviction) · [[HPA vs VPA vs KEDA]]
+- Rollouts: [[Deployment Strategies]] · [[Argo Rollouts]]
 
 ## Packaging & deploying
 - [[Helm]]

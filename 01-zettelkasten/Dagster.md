@@ -65,6 +65,7 @@ dagster dev        # local UI on :3000
 - IO managers decide *where* data goes, so assets stay pure. Mixing manual writes with IO managers gets confusing.
 
 ## Related
+- [[dbt]] · [[Data Contracts and Data Quality]]: asset checks
 - [[dagster-delta]]: my IO managers for Delta Lake/Unity Catalog
 - [[Polars]]
 - [[Delta Lake]]

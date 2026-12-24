@@ -55,6 +55,7 @@ Tools run with **my user's OS permissions**; pi does *not* ask before every tool
 - Public pi session datasets on Hugging Face (`badlogicgames/pi-mono`)
 
 ## Related
+- [[agent-skills]]: my skills, installed as a pi package
 - [[Coding Agents]]
 - [[opencode]]
 - [[Claude Code]]

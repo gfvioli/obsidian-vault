@@ -57,6 +57,7 @@ The gap is closing from both sides.
 - `SELECT *` on wide tables kills the columnar pruning advantage.
 
 ## Related
+- [[dbt]]
 - [[Databricks]]
 - [[Lakehouse]]
 - [[Dagster]] (has a `dagster-snowflake` integration with IO managers)

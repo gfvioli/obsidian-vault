@@ -36,6 +36,7 @@ Active (LB probes backends) vs passive (detects failing responses). In k8s, read
 `Service type: LoadBalancer` → cloud provisions an L4 LB (on bare metal: MetalLB/Cilium LB IPAM) → usually points at an [[Ingress]]/[[Gateway API]] controller doing L7.
 
 ## Related
+- [[BGP]]: MetalLB on bare metal
 - [[Reverse Proxy]]
 - [[OSI Model]]
 - [[Kubernetes Service]]

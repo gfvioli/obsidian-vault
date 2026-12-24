@@ -53,6 +53,7 @@ output "vpc_id" { value = aws_vpc.main.id }
 - Renaming a resource = destroy + create unless you use a `moved` block.
 
 ## Related
+- [[Pulumi]] · [[Crossplane]]: alternatives · [[Landing Zones]]
 - [[Terraform State]]
 - [[Ansible]]
 - [[CIDR and Subnetting]]

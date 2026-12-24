@@ -40,6 +40,7 @@ created: 2026-12-15
 - DNS `ndots:5` causes many extra lookups for external names.
 
 ## Related
+- [[BGP]]: how Calico routes pod CIDRs
 - [[OSI Model]]
 - [[Load Balancer]]
 

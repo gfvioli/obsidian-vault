@@ -39,6 +39,7 @@ created: 2026-12-15
 - Redirect both streams with `2>&1`, not `2>1` (which creates a file named `1`). My `NUL` alias had this bug.
 
 ## Related
+- [[atuin]]: shell history in SQLite, synced
 - [[Nushell]]
 - [[Dotfiles]]
 

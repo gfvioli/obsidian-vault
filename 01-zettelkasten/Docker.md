@@ -32,6 +32,7 @@ docker compose up -d
 - `docker compose` is great for local multi-container dev.
 
 ## Related
+- [[lazydocker]]
 - [[Distroless Images]]
 - [[Container Image]]
 - [[Podman]]: daemonless alternative

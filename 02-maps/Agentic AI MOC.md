@@ -80,6 +80,9 @@ Start with [[Agentic AI Stack]] (the layered mental model), then use the table b
 - [[ADK Experiments]]: my `~/google_project` ADK agents
 - [[ADK Recipes (google)]]: source note for `~/adk-recipes`
 
+## Agent additions (2026-12-23)
+- [[agent-skills]]: my skills repo, installed in pi as a package; how I manage skills is in [[Agent Skills]]
+
 ## Open questions
 - [ ] When is a multi-agent system actually better than one agent with good tools?
 - [ ] MCP server vs Skill vs plain CLI tool: rules of thumb (see [[Agent Skills]])

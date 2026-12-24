@@ -48,6 +48,7 @@ tmux new -s infra; tmux ls; tmux a -t infra; tmux kill-session -t infra
 ```
 
 ## Related
+- [[sesh]]: session manager
 - [[Zellij]]
 - [[Neovim]]
 - [[fzf]]

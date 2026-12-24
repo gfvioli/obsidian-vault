@@ -54,11 +54,20 @@ That's why the **description is everything**: it's the routing signal. See [[Con
 | **[[AGENTS.md Format|AGENTS.md]]** | always-on project conventions ("use uv", "run `just test`") |
 | **Prompt template** | a reusable message you trigger yourself (pi `/template`) |
 
+## Managing skills: my setup (Dec 2026)
+- **One repo for my own skills**: [gfvioli/agent-skills](https://github.com/gfvioli/agent-skills), one directory per skill under `skills/` (first one: `second-brain-notes`, moved out of the vault so tooling and notes are versioned separately).
+- **Installed as a pi package**: the repo has a `package.json` with `"pi": {"skills": ["./skills"]}` and is installed with `pi install ~/code/mine/agent-skills`. A local path is loaded in place, so edits are live after `/reload`; other machines use `pi install git:github.com/gfvioli/agent-skills`[^pkgs].
+- **Third-party skills stay separate**: install another repo as its own package, pinned to a commit, with a filter to load only some skills; never vendor them without reviewing (skills can tell the agent to run scripts). Example source: `anthropics/skills` (reviewed later, not installed).
+- **Lazy by design**: only names + descriptions sit in the prompt, so an "always installed" skill costs about one description. `disable-model-invocation: true` removes even that (explicit `/skill:` only).
+- Don't symlink skill repos *into* a git-synced vault: git stores the symlink as a path that breaks on other devices.
+
 ## Related
 - [[AGENTS.md Format|AGENTS.md]]
 - [[MCP]]
+- [[pi]]: skills are pi resources, installable via pi packages
 
 ## References
 [^spec]: [Agent Skills specification](https://agentskills.io/specification), frontmatter table.
+[^pkgs]: pi docs, `docs/packages.md` and `docs/skills.md` (local install, pi 1.11.0).
 - [Agent Skills specification](https://agentskills.io/specification)
 - [Anthropic: Equipping agents for the real world with Agent Skills](https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills)

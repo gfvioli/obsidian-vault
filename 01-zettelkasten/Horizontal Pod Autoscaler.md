@@ -49,6 +49,7 @@ Things to know before turning it on for ledge-rs:
 - Pair with a [[PodDisruptionBudget]] so scale-downs and node drains don't remove too much at once.
 
 ## Related
+- [[HPA vs VPA vs KEDA]]
 - [[PodDisruptionBudget]]
 - [[Deployment]]
 - [[Reconciliation Loop]]

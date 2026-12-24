@@ -44,6 +44,7 @@ created: 2026-12-15
 ## Agent additions (2026-12-22)
 - APIs over HTTP: [[REST API Design]] (problem+json, cursor pagination, Range requests) · [[OpenAPI]]
 - Web apps: [[Server-Side Rendering]] · [[Session Cookies and CSRF]]
+- Your open question: [[BGP]] (and why Calico/MetalLB use it)
 
 ## Debugging toolbox
 `dig`, `curl -v`, `ss -tulpn`, `tcpdump`, `traceroute`/`mtr`, `nc`, `openssl s_client`

@@ -30,6 +30,7 @@ A CNCF-graduated [[GitOps]] toolkit for [[Kubernetes]], built as a set of contro
 | Image auto-update | Image Updater (add-on) | built-in image automation |
 
 ## Related
+- [[GitOps Image Promotion]]: Flux image automation
 - [[ArgoCD]]
 - [[GitOps]]
 
